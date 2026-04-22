@@ -1,0 +1,344 @@
+@import "tailwindcss";
+@config "../../tailwind.config.ts";
+
+/* ================================================================
+   TAILWIND v4 — THEME TOKENS (generates utility classes natively)
+   ================================================================ */
+@theme {
+  /* Backgrounds */
+  --color-base:             #060608;
+  --color-surface:          #0E0E10;
+  --color-card:             #111114;
+  --color-elevated:         #1C1C21;
+  --color-light:            #F4F3EE;
+  --color-light-alt:        #ECEAE4;
+  /* Brand gold */
+  --color-gold:             #E8A000;
+  --color-gold-dark:        #C07800;
+  --color-gold-light:       #FFD166;
+  /* Dark text (used on light-bg sections) */
+  --color-text-dark:        #0A0A0C;
+  --color-text-dark-sec:    #3D3D44;
+  --color-text-dark-muted:  #7A7A84;
+  /* Light text */
+  --color-primary:          #F2F2F2;
+  --color-secondary:        #888899;
+  --color-muted:            #55555F;
+  /* Borders */
+  --color-border-light:     #E2E0DA;
+  /* Misc */
+  --color-whatsapp:         #25D366;
+  --color-green:            #22C55E;
+
+  /* Fonts */
+  --font-display:    var(--font-display);
+  --font-body:       var(--font-body);
+  --font-condensed:  var(--font-condensed);
+
+  /* Shadows */
+  --shadow-gold-sm:  0 0 22px rgba(232,160,0,0.22);
+  --shadow-gold-md:  0 0 44px rgba(232,160,0,0.32);
+  --shadow-gold-lg:  0 8px 44px rgba(232,160,0,0.42);
+  --shadow-card-md:  0 6px 32px rgba(0,0,0,0.55);
+  --shadow-card-lg:  0 12px 60px rgba(0,0,0,0.7);
+
+  /* Animations */
+  --animate-fade-up:    fade-up 0.6s ease-out forwards;
+  --animate-pulse-gold: pulse-gold 2.5s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse-gold {
+    0%,100% { box-shadow: 0 0 0 0 rgba(232,160,0,0); }
+    50%      { box-shadow: 0 0 0 8px rgba(232,160,0,0.15); }
+  }
+}
+
+/* ================================================================
+   SPEED EDGE AUTOCARE — PREMIUM DESIGN SYSTEM v2
+   ================================================================ */
+
+:root {
+  /* --- Backgrounds --- */
+  --bg-base:        #060608;
+  --bg-surface:     #0E0E10;
+  --bg-card:        #111114;
+  --bg-card-hover:  #17171B;
+  --bg-elevated:    #1C1C21;
+  --bg-light:       #F4F3EE;
+  --bg-light-alt:   #ECEAE4;
+
+  /* --- Brand --- */
+  --gold:           #E8A000;
+  --gold-dark:      #C07800;
+  --gold-light:     #FFD166;
+  --gold-xs:        rgba(232, 160, 0, 0.08);
+  --gold-sm:        rgba(232, 160, 0, 0.18);
+  --gold-md:        rgba(232, 160, 0, 0.28);
+  --gold-lg:        rgba(232, 160, 0, 0.45);
+
+  /* --- Text --- */
+  --text-white:      #F2F2F2;
+  --text-secondary:  #888899;
+  --text-muted:      #55555F;
+  --text-dark:       #0A0A0C;
+  --text-dark-sec:   #3D3D44;
+  --text-dark-muted: #7A7A84;
+
+  /* --- Borders --- */
+  --border:          rgba(255,255,255,0.07);
+  --border-med:      rgba(255,255,255,0.13);
+  --border-gold:     rgba(232, 160, 0, 0.35);
+  --border-light:    #E2E0DA;
+
+  /* --- Shadows --- */
+  --shadow-sm:       0 2px 12px rgba(0,0,0,0.45);
+  --shadow-md:       0 6px 32px rgba(0,0,0,0.55);
+  --shadow-lg:       0 12px 60px rgba(0,0,0,0.7);
+  --shadow-gold-sm:  0 0 22px rgba(232,160,0,0.22);
+  --shadow-gold-md:  0 0 44px rgba(232,160,0,0.32);
+  --shadow-gold-lg:  0 8px 44px rgba(232,160,0,0.42);
+
+  /* --- Misc --- */
+  --whatsapp:        #25D366;
+  --green:           #22C55E;
+}
+
+/* === Base === */
+html { scroll-behavior: smooth; }
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  background: var(--bg-base);
+  color: var(--text-white);
+  font-family: var(--font-body, sans-serif);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* === Scrollbar === */
+* { scrollbar-width: thin; scrollbar-color: var(--gold) var(--bg-card); }
+*::-webkit-scrollbar { width: 5px; height: 5px; }
+*::-webkit-scrollbar-track { background: var(--bg-card); }
+*::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+*::-webkit-scrollbar-thumb:hover { background: var(--gold-light); }
+
+/* ================================================================
+   LAYOUT UTILITIES
+   ================================================================ */
+
+.container-base {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-left: clamp(1.25rem, 5vw, 2rem);
+  padding-right: clamp(1.25rem, 5vw, 2rem);
+}
+
+.section-py {
+  padding-top: clamp(5rem, 9vw, 8rem);
+  padding-bottom: clamp(5rem, 9vw, 8rem);
+}
+
+/* ================================================================
+   TYPOGRAPHY UTILITIES
+   ================================================================ */
+
+.text-hero {
+  font-size: clamp(4rem, 10vw, 8.5rem);
+  font-family: var(--font-display, sans-serif);
+  line-height: 0.93;
+  letter-spacing: -0.025em;
+}
+
+.text-display {
+  font-size: clamp(2.75rem, 5vw, 4.5rem);
+  font-family: var(--font-display, sans-serif);
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+
+.text-gold-gradient {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 55%, var(--gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ================================================================
+   SECTION LABEL
+   ================================================================ */
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-family: var(--font-condensed, var(--font-body, sans-serif));
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  margin-bottom: 1.25rem;
+}
+
+.section-label::before {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  flex-shrink: 0;
+  border-radius: 1px;
+}
+
+/* ================================================================
+   BUTTONS
+   ================================================================ */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+  color: #000;
+  font-weight: 800;
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  padding: 0.9rem 2.25rem;
+  border-radius: 2px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-gold-lg);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: var(--text-white);
+  font-weight: 700;
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  padding: 0.9rem 2.25rem;
+  border-radius: 2px;
+  border: 1px solid rgba(255,255,255,0.2);
+  transition: border-color 0.2s ease, color 0.2s ease;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-secondary:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* ================================================================
+   CARDS
+   ================================================================ */
+
+.card-dark {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  transition: background 0.3s ease, border-color 0.3s ease,
+              transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-dark:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-gold);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md), 0 0 0 1px rgba(232,160,0,0.08);
+}
+
+/* ================================================================
+   FORM INPUTS
+   ================================================================ */
+
+.input-dark {
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 0.875rem 1.125rem;
+  color: var(--text-white);
+  font-size: 0.9rem;
+  font-family: var(--font-body, sans-serif);
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.input-dark::placeholder { color: var(--text-muted); }
+.input-dark:focus {
+  border-color: var(--gold);
+  background: var(--bg-card-hover);
+}
+
+/* ================================================================
+   BACKGROUND PATTERNS
+   ================================================================ */
+
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.bg-dot-pattern {
+  background-image: radial-gradient(circle, rgba(255,255,255,0.055) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+/* ================================================================
+   DECORATIVE
+   ================================================================ */
+
+.gold-divider {
+  width: 48px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  border-radius: 2px;
+}
+
+.service-number {
+  font-family: var(--font-display, sans-serif);
+  font-size: 5rem;
+  line-height: 1;
+  opacity: 0.07;
+  position: absolute;
+  top: -0.75rem;
+  right: 1.25rem;
+  color: var(--gold);
+  pointer-events: none;
+  user-select: none;
+  letter-spacing: -0.04em;
+}
+
+/* Gallery image hover zoom (pure CSS, works in SSR) */
+.gallery-img {
+  transition: transform 0.7s ease;
+}
+.group:hover .gallery-img {
+  transform: scale(1.08);
+}
