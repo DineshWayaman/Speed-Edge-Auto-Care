@@ -88,13 +88,34 @@ export default function RootLayout({
     >
       <head>
         <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta httpEquiv="x-ua-compatible" content="IE=edge" />
         <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"
           href="https://fonts.gstatic.com"
           crossOrigin="anonymous"
+        />
+        {/* Capture beforeinstallprompt before React mounts so we never miss it */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.__pwaPrompt = null;
+              window.addEventListener('beforeinstallprompt', function(e) {
+                e.preventDefault();
+                window.__pwaPrompt = e;
+                if (typeof window.__pwaPromptCallback === 'function') {
+                  window.__pwaPromptCallback(e);
+                }
+              });
+              window.addEventListener('appinstalled', function() {
+                window.__pwaPrompt = null;
+                window.__pwaInstalled = true;
+                if (typeof window.__pwaInstalledCallback === 'function') {
+                  window.__pwaInstalledCallback();
+                }
+              });
+            `,
+          }}
         />
       </head>
       <body className="font-body antialiased" style={{ background: "var(--bg-base)", color: "var(--text-white)" }}>

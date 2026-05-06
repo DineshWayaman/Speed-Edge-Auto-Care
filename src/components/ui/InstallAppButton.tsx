@@ -35,36 +35,44 @@ export default function InstallAppButton({ className = "btn-secondary" }: Instal
       window.matchMedia("(display-mode: standalone)").matches ||
       (window.navigator as Navigator & { standalone?: boolean }).standalone === true;
 
-    if (isStandalone) {
+    if (isStandalone || (window as Window & { __pwaInstalled?: boolean }).__pwaInstalled) {
       setIsInstalled(true);
       return;
     }
 
     setIsClient(true);
 
-    const handleBeforeInstall = (event: Event) => {
-      event.preventDefault();
-      setDeferredPrompt(event as BeforeInstallPromptEvent);
+    // Pick up the prompt if it fired before React mounted (early-capture via inline script).
+    const w = window as Window & {
+      __pwaPrompt?: BeforeInstallPromptEvent | null;
+      __pwaPromptCallback?: (e: BeforeInstallPromptEvent) => void;
+      __pwaInstalledCallback?: () => void;
+    };
+
+    if (w.__pwaPrompt) {
+      setDeferredPrompt(w.__pwaPrompt);
+      setPromptReady(true);
+    }
+
+    // Also handle future fires (e.g. after dismissal + re-prompt).
+    w.__pwaPromptCallback = (e: BeforeInstallPromptEvent) => {
+      setDeferredPrompt(e);
       setPromptReady(true);
       setShowHint(false);
     };
 
-    const handleInstalled = () => {
+    w.__pwaInstalledCallback = () => {
       setIsInstalled(true);
       setDeferredPrompt(null);
       setShowHint(false);
     };
 
-    window.addEventListener("beforeinstallprompt", handleBeforeInstall);
-    window.addEventListener("appinstalled", handleInstalled);
-
-    // After the wait window, if no prompt arrived, mark as ready anyway
-    // so the button can still show fallback instructions on click.
+    // After the wait window, mark ready so fallback instructions can show.
     const timer = setTimeout(() => setPromptReady(true), PROMPT_WAIT_MS);
 
     return () => {
-      window.removeEventListener("beforeinstallprompt", handleBeforeInstall);
-      window.removeEventListener("appinstalled", handleInstalled);
+      delete w.__pwaPromptCallback;
+      delete w.__pwaInstalledCallback;
       clearTimeout(timer);
     };
   }, []);
