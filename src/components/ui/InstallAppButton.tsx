@@ -16,14 +16,19 @@ export default function InstallAppButton({ className = "btn-secondary" }: Instal
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [isInstalled, setIsInstalled] = useState(false);
   const [showIosHint, setShowIosHint] = useState(false);
+  const [showUnsupportedHint, setShowUnsupportedHint] = useState(false);
   const [isClient, setIsClient] = useState(false);
   const [isIos, setIsIos] = useState(false);
+  const [isAndroid, setIsAndroid] = useState(false);
+  const [isChrome, setIsChrome] = useState(false);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
 
     setIsClient(true);
     setIsIos(/iphone|ipad|ipod/i.test(window.navigator.userAgent));
+    setIsAndroid(/android/i.test(window.navigator.userAgent));
+    setIsChrome(/chrome|crios/i.test(window.navigator.userAgent));
 
     const isStandalone =
       window.matchMedia("(display-mode: standalone)").matches ||
@@ -37,12 +42,14 @@ export default function InstallAppButton({ className = "btn-secondary" }: Instal
     const handleBeforeInstall = (event: Event) => {
       event.preventDefault();
       setDeferredPrompt(event as BeforeInstallPromptEvent);
+      setShowUnsupportedHint(false);
     };
 
     const handleInstalled = () => {
       setIsInstalled(true);
       setDeferredPrompt(null);
       setShowIosHint(false);
+      setShowUnsupportedHint(false);
     };
 
     window.addEventListener("beforeinstallprompt", handleBeforeInstall);
@@ -64,12 +71,16 @@ export default function InstallAppButton({ className = "btn-secondary" }: Instal
       await deferredPrompt.prompt();
       await deferredPrompt.userChoice;
       setDeferredPrompt(null);
+      setShowUnsupportedHint(false);
       return;
     }
 
     if (isIos) {
       setShowIosHint((prev) => !prev);
+      return;
     }
+
+    setShowUnsupportedHint(true);
   };
 
   return (
@@ -85,9 +96,11 @@ export default function InstallAppButton({ className = "btn-secondary" }: Instal
         </p>
       )}
 
-      {!canInstall && !isIos && (
+      {showUnsupportedHint && !canInstall && !isIos && (
         <p className="text-xs text-muted leading-relaxed max-w-[260px]">
-          Install is available after opening this site over HTTPS in a supported browser.
+          {isAndroid && isChrome
+            ? "On Chrome: tap the menu (three dots), then choose Add to Home screen."
+            : "Install is available after opening this site over HTTPS in a supported browser."}
         </p>
       )}
     </div>
