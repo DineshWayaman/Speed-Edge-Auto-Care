@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Download } from "lucide-react";
 
 interface BeforeInstallPromptEvent extends Event {
@@ -12,23 +12,24 @@ type InstallAppButtonProps = {
   className?: string;
 };
 
+// How long (ms) to wait for beforeinstallprompt before deciding it won't come.
+const PROMPT_WAIT_MS = 3000;
+
 export default function InstallAppButton({ className = "btn-secondary" }: InstallAppButtonProps) {
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [isInstalled, setIsInstalled] = useState(false);
-  const [showIosHint, setShowIosHint] = useState(false);
-  const [showUnsupportedHint, setShowUnsupportedHint] = useState(false);
+  const [showHint, setShowHint] = useState(false);
   const [isClient, setIsClient] = useState(false);
-  const [isIos, setIsIos] = useState(false);
-  const [isAndroid, setIsAndroid] = useState(false);
-  const [isChrome, setIsChrome] = useState(false);
+  const [promptReady, setPromptReady] = useState(false);
+  const isIosRef = useRef(false);
+  const isAndroidRef = useRef(false);
+  const isChromeRef = useRef(false);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
-
-    setIsClient(true);
-    setIsIos(/iphone|ipad|ipod/i.test(window.navigator.userAgent));
-    setIsAndroid(/android/i.test(window.navigator.userAgent));
-    setIsChrome(/chrome|crios/i.test(window.navigator.userAgent));
+    const ua = window.navigator.userAgent;
+    isIosRef.current = /iphone|ipad|ipod/i.test(ua);
+    isAndroidRef.current = /android/i.test(ua);
+    isChromeRef.current = /chrome|crios/i.test(ua);
 
     const isStandalone =
       window.matchMedia("(display-mode: standalone)").matches ||
@@ -39,68 +40,75 @@ export default function InstallAppButton({ className = "btn-secondary" }: Instal
       return;
     }
 
+    setIsClient(true);
+
     const handleBeforeInstall = (event: Event) => {
       event.preventDefault();
       setDeferredPrompt(event as BeforeInstallPromptEvent);
-      setShowUnsupportedHint(false);
+      setPromptReady(true);
+      setShowHint(false);
     };
 
     const handleInstalled = () => {
       setIsInstalled(true);
       setDeferredPrompt(null);
-      setShowIosHint(false);
-      setShowUnsupportedHint(false);
+      setShowHint(false);
     };
 
     window.addEventListener("beforeinstallprompt", handleBeforeInstall);
     window.addEventListener("appinstalled", handleInstalled);
 
+    // After the wait window, if no prompt arrived, mark as ready anyway
+    // so the button can still show fallback instructions on click.
+    const timer = setTimeout(() => setPromptReady(true), PROMPT_WAIT_MS);
+
     return () => {
       window.removeEventListener("beforeinstallprompt", handleBeforeInstall);
       window.removeEventListener("appinstalled", handleInstalled);
+      clearTimeout(timer);
     };
   }, []);
 
-  const canInstall = !!deferredPrompt;
-
-  // Keep initial client render identical to SSR to avoid hydration mismatches.
+  // SSR and early client render: nothing shown until client is ready.
   if (!isClient || isInstalled) return null;
 
   const handleInstall = async () => {
     if (deferredPrompt) {
       await deferredPrompt.prompt();
-      await deferredPrompt.userChoice;
-      setDeferredPrompt(null);
-      setShowUnsupportedHint(false);
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === "accepted") {
+        setDeferredPrompt(null);
+        setShowHint(false);
+      }
       return;
     }
 
-    if (isIos) {
-      setShowIosHint((prev) => !prev);
-      return;
-    }
-
-    setShowUnsupportedHint(true);
+    // Show platform-appropriate manual instructions.
+    setShowHint(true);
   };
+
+  const hintText = isIosRef.current
+    ? "In Safari: tap Share then choose Add to Home Screen."
+    : isAndroidRef.current && isChromeRef.current
+    ? "In Chrome: tap ⋮ menu then choose Add to Home screen."
+    : "Open this site in Chrome on Android for the best install experience.";
 
   return (
     <div className="space-y-2">
-      <button type="button" onClick={handleInstall} className={className} aria-label="Install app">
+      <button
+        type="button"
+        onClick={handleInstall}
+        disabled={!promptReady}
+        className={className}
+        aria-label="Install app"
+      >
         <Download className="w-4 h-4" />
-        Install App
+        {promptReady ? "Install App" : "Loading..."}
       </button>
 
-      {showIosHint && (
-        <p className="text-xs text-secondary leading-relaxed max-w-[220px]">
-          On iPhone: tap Share in Safari, then choose Add to Home Screen.
-        </p>
-      )}
-
-      {showUnsupportedHint && !canInstall && !isIos && (
-        <p className="text-xs text-muted leading-relaxed max-w-[260px]">
-          {isAndroid && isChrome
-            ? "On Chrome: tap the menu (three dots), then choose Add to Home screen."
-            : "Install is available after opening this site over HTTPS in a supported browser."}
+      {showHint && (
+        <p className="text-xs text-secondary leading-relaxed max-w-[240px]">
+          {hintText}
         </p>
       )}
     </div>
