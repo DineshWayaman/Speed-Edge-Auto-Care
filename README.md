@@ -1,10 +1,10 @@
 # Speed Edge Auto Care Website
 
-Professional automotive service center website built with Next.js 15, TypeScript, and Tailwind CSS.
+Professional automotive service center website built with Next.js 16, TypeScript, and Tailwind CSS.
 
 ## 🚀 Features
 
-- **Next.js 15** - Latest React framework with App Router
+- **Next.js 16** - Latest React framework with App Router
 - **TypeScript** - Strict type safety throughout
 - **Tailwind CSS v4** - Modern utility-first styling
 - **Framer Motion** - Smooth scroll animations and interactions
@@ -55,7 +55,7 @@ public/
 
 | Category | Technology |
 |----------|-----------|
-| Framework | Next.js 15 |
+| Framework | Next.js 16 |
 | Language | TypeScript 5 |
 | Styling | Tailwind CSS v4 |
 | Animations | Framer Motion |
@@ -119,6 +119,8 @@ cp .env.local.example .env.local
 npm run dev
 # Open http://localhost:3000
 ```
+
+Note: this project is configured to run dev/build with Webpack because Turbopack may fail on some macOS arm64 environments that only load WASM bindings.
 
 ### Production Build
 

@@ -6,6 +6,7 @@ import Image from "next/image";
 import { Menu, X, Phone, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { NAV_LINKS, BUSINESS } from "@/lib/constants";
+import InstallAppButton from "@/components/ui/InstallAppButton";
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -85,10 +86,13 @@ export default function Navbar() {
           </div>
 
           {/* Desktop CTA */}
-          <a href="#contact" className="hidden lg:inline-flex btn-primary">
-            Book a Service
-            <ChevronRight className="w-3.5 h-3.5" />
-          </a>
+          <div className="hidden lg:flex items-center gap-3">
+            <InstallAppButton className="btn-secondary" />
+            <a href="#contact" className="btn-primary">
+              Book a Service
+              <ChevronRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
 
           {/* Mobile Toggle */}
           <button
@@ -126,6 +130,9 @@ export default function Navbar() {
                   </motion.a>
                 ))}
                 <div className="pt-3">
+                  <InstallAppButton className="btn-secondary w-full justify-center" />
+                </div>
+                <div className="pt-2">
                   <a
                     href="#contact"
                     onClick={() => setIsMobileMenuOpen(false)}

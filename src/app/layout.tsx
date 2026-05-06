@@ -1,9 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { bebasNeue, barlow, barlowCondensed } from "@/lib/fonts";
+import PWARegister from "@/components/PWARegister";
 import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.speededgeautocare.lk"),
+  applicationName: "Speed Edge Auto Care",
   title: {
     default:
       "Speed Edge Auto Care | Professional Car Service & Repairs in Sri Lanka",
@@ -54,9 +56,23 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
   },
   manifest: "/site.webmanifest",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "Speed Edge Auto Care",
+  },
+  formatDetection: {
+    telephone: false,
+  },
   alternates: {
     canonical: "https://www.speededgeautocare.lk",
   },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#090909",
 };
 
 export default function RootLayout({
@@ -67,6 +83,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${bebasNeue.variable} ${barlow.variable} ${barlowCondensed.variable}`}
     >
       <head>
@@ -81,6 +98,7 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body antialiased" style={{ background: "var(--bg-base)", color: "var(--text-white)" }}>
+        <PWARegister />
         {children}
       </body>
     </html>

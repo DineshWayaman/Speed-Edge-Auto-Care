@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Speed Edge Commerce Platform Proposal</title>
+    <meta
+      name="description"
+      content="Proposal for implementing secure eCommerce with admin dashboard and WhatsApp automation for Speed Edge Auto Care."
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600;700&display=swap");
+
+      :root {
+        --ink-900: #0a0e1a;
+        --ink-700: #1a2338;
+        --ink-500: #3a4860;
+        --paper: #fbfbf7;
+        --card: #ffffff;
+        --brand: #d4572b;
+        --line: #d9dce6;
+        --ok: #146f3b;
+        --shadow: 0 18px 60px rgba(16, 19, 33, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: radial-gradient(circle at 0% 0%, #ffe9dc 0%, transparent 35%),
+          radial-gradient(circle at 95% 10%, #fff2d9 0%, transparent 28%), var(--paper);
+        color: var(--ink-900);
+        font-family: "Manrope", "Segoe UI", sans-serif;
+        line-height: 1.6;
+      }
+
+      .page-wrap {
+        max-width: 1080px;
+        margin: 28px auto 72px;
+        padding: 0 18px;
+      }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        border-radius: 24px;
+        background: linear-gradient(130deg, #11162a 0%, #1b2546 60%, #2c3b6b 100%);
+        color: #ffffff;
+        padding: clamp(28px, 4vw, 52px);
+        box-shadow: var(--shadow);
+      }
+
+      .hero::before,
+      .hero::after {
+        content: "";
+        position: absolute;
+        border-radius: 999px;
+        opacity: 0.8;
+        pointer-events: none;
+      }
+
+      .hero::before {
+        width: 260px;
+        height: 260px;
+        right: -70px;
+        top: -80px;
+        background: radial-gradient(circle at 30% 30%, #ffcb77, #d4572b);
+      }
+
+      .hero::after {
+        width: 220px;
+        height: 220px;
+        left: -60px;
+        bottom: -100px;
+        background: radial-gradient(circle at 30% 30%, #6ee7b7, #1f9d55);
+      }
+
+      .badge-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+
+      .badge {
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.28);
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        font-family: "Sora", "Segoe UI", sans-serif;
+        letter-spacing: -0.02em;
+      }
+
+      h1 {
+        font-size: clamp(30px, 5vw, 52px);
+        line-height: 1.05;
+        max-width: 780px;
+      }
+
+      .subtitle {
+        font-size: clamp(15px, 2vw, 20px);
+        max-width: 740px;
+        color: rgba(255, 255, 255, 0.9);
+        margin-top: 14px;
+      }
+
+      .meta {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 24px;
+      }
+
+      .meta-card {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 12px;
+        padding: 12px;
+      }
+
+      .meta-card .label {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+        color: rgba(255, 255, 255, 0.85);
+      }
+
+      .meta-card .value {
+        margin-top: 3px;
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      section {
+        margin-top: 24px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: clamp(18px, 2.4vw, 30px);
+        box-shadow: 0 8px 26px rgba(16, 19, 33, 0.06);
+      }
+
+      .section-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .section-tag {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: #fff4e7;
+        color: #9d420f;
+        border: 1px solid #ffd9b8;
+      }
+
+      .lead {
+        color: var(--ink-700);
+        font-weight: 500;
+        margin-top: 8px;
+      }
+
+      .grid {
+        display: grid;
+        gap: 14px;
+      }
+
+      .grid.two {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .grid.three {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .tile {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 14px;
+        background: #ffffff;
+      }
+
+      .tile h3 {
+        font-size: 17px;
+        margin-bottom: 6px;
+      }
+
+      .muted {
+        color: #445278;
+        font-size: 14px;
+      }
+
+      ul.clean {
+        margin: 10px 0 0;
+        padding-left: 18px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 12px;
+        font-size: 14px;
+      }
+
+      th,
+      td {
+        border-bottom: 1px solid var(--line);
+        padding: 10px 8px;
+        text-align: left;
+        vertical-align: top;
+        color: var(--ink-700);
+      }
+
+      th {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-weight: 700;
+        color: var(--ink-700);
+      }
+
+      .status {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 999px;
+        padding: 4px 10px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .status.ready {
+        background: #e9f8ef;
+        color: var(--ok);
+      }
+
+      .status.plan {
+        background: #fff4e6;
+        color: #9a5600;
+      }
+
+      .flow {
+        display: grid;
+        gap: 10px;
+      }
+
+      .flow-step {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px;
+        display: grid;
+        grid-template-columns: 34px 1fr;
+        gap: 10px;
+        align-items: start;
+      }
+
+      .flow-step b {
+        display: inline-flex;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        justify-content: center;
+        align-items: center;
+        background: #fde8db;
+        color: #943a15;
+      }
+
+      .note {
+        border-left: 4px solid var(--brand);
+        background: #fff7f1;
+        padding: 10px 12px;
+        border-radius: 8px;
+        margin-top: 12px;
+        color: var(--ink-700);
+        font-weight: 500;
+      }
+
+      .footer {
+        margin-top: 18px;
+        text-align: center;
+        color: #445278;
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      @media (max-width: 900px) {
+        .meta,
+        .grid.two,
+        .grid.three {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media print {
+        body {
+          background: #ffffff;
+        }
+
+        .page-wrap {
+          max-width: none;
+          margin: 0;
+          padding: 0;
+        }
+
+        .hero,
+        section {
+          box-shadow: none;
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page-wrap">
+      <header class="hero">
+        <div class="badge-row">
+          <span class="badge">Proposal Document</span>
+          <span class="badge">eCommerce + Admin + Automation</span>
+          <span class="badge">Prepared on: May 6, 2026</span>
+        </div>
+        <h1>Speed Edge Digital Commerce Transformation Proposal</h1>
+        <p class="subtitle">
+          Complete plan to upgrade the current website into a secure product-selling platform with PayHere checkout,
+          WhatsApp-based user identity, automated order messaging, and role-based business operations.
+        </p>
+        <div class="meta">
+          <article class="meta-card">
+            <div class="label">Client</div>
+            <div class="value">Speed Edge Auto Care</div>
+          </article>
+          <article class="meta-card">
+            <div class="label">Prepared By</div>
+            <div class="value">Globevik</div>
+          </article>
+          <article class="meta-card">
+            <div class="label">Delivery Model</div>
+            <div class="value">Phased Build + Controlled Rollout</div>
+          </article>
+          <article class="meta-card">
+            <div class="label">Core Integrations</div>
+            <div class="value">PayHere + WhatsApp Cloud API</div>
+          </article>
+        </div>
+      </header>
+
+      <section>
+        <div class="section-head">
+          <span class="section-tag">01</span>
+          <h2>Executive Summary</h2>
+        </div>
+        <p class="lead">
+          This proposal defines implementation for online product sales with secure backend, database,
+          payment orchestration, WhatsApp automation, and a practical admin workspace.
+        </p>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <span class="section-tag">Globevik</span>
+          <h2>Implementation Partner Profile</h2>
+        </div>
+        <p class="lead">
+          Globevik is a global technology solutions partner focused on high-performance digital platforms,
+          including eCommerce systems, web applications, mobile apps, and enterprise-grade cloud solutions.
+        </p>
+        <div class="grid three">
+          <article class="tile">
+            <h3>Core Services</h3>
+            <ul class="clean">
+              <li>Web Development (Next.js, React, TypeScript)</li>
+              <li>Mobile Apps (Flutter and React Native)</li>
+              <li>Cloud Solutions (AWS, Azure, GCP)</li>
+              <li>Enterprise Software and Security Architecture</li>
+            </ul>
+          </article>
+          <article class="tile">
+            <h3>Delivery Highlights</h3>
+            <ul class="clean">
+              <li>100+ projects delivered</li>
+              <li>50+ global clients</li>
+              <li>99.9% uptime guarantee focus</li>
+              <li>24/7 support coverage capability</li>
+            </ul>
+          </article>
+          <article class="tile">
+            <h3>Contact</h3>
+            <ul class="clean">
+              <li>Email: info@globevik.com</li>
+              <li>Phone: +94 779 780 991</li>
+              <li>Website: www.globevik.com</li>
+              <li>Consultation: www.globevik.com/contact</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <span class="section-tag">02</span>
+          <h2>Current Website Baseline</h2>
+        </div>
+        <div class="grid three">
+          <article class="tile">
+            <h3>Current Pages</h3>
+            <p class="muted">Home, About, Services, Gallery, Testimonials, Contact, and SEO essentials.</p>
+          </article>
+          <article class="tile">
+            <h3>Current Strength</h3>
+            <p class="muted">Strong design language, responsive structure, and conversion-ready layout.</p>
+          </article>
+          <article class="tile">
+            <h3>Upgrade Needed</h3>
+            <p class="muted">Commerce backend, user auth, payments, admin reports, and automation.</p>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <span class="section-tag">03</span>
+          <h2>Proposed Scope</h2>
+        </div>
+        <div class="grid two">
+          <article class="tile">
+            <h3>Customer Scope</h3>
+            <ul class="clean">
+              <li>Product catalog and detail pages.</li>
+              <li>Cart and checkout with PayHere.</li>
+              <li>WhatsApp number OTP login.</li>
+              <li>Order history and status tracking.</li>
+            </ul>
+          </article>
+          <article class="tile">
+            <h3>Admin Scope</h3>
+            <ul class="clean">
+              <li>Super Admin, Sales Manager, Inventory Manager roles.</li>
+              <li>Product and inventory management.</li>
+              <li>Order processing and status updates.</li>
+              <li>Sales reporting and account management.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <span class="section-tag">04</span>
+          <h2>Delivery Roadmap</h2>
+        </div>
+        <div class="flow">
+          <article class="flow-step">
+            <b>1</b>
+            <div>
+              <h3>Foundation</h3>
+              <p class="muted">Data model, auth setup, role matrix, core API contracts.</p>
+            </div>
+          </article>
+          <article class="flow-step">
+            <b>2</b>
+            <div>
+              <h3>Commerce Build</h3>
+              <p class="muted">Catalog, cart, checkout, and order lifecycle logic.</p>
+            </div>
+          </article>
+          <article class="flow-step">
+            <b>3</b>
+            <div>
+              <h3>Integrations</h3>
+              <p class="muted">PayHere callback handling and WhatsApp Cloud API automation.</p>
+            </div>
+          </article>
+          <article class="flow-step">
+            <b>4</b>
+            <div>
+              <h3>QA and Launch</h3>
+              <p class="muted">Testing, UAT, and staged go-live support.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <span class="section-tag">05</span>
+          <h2>Pricing and Costs</h2>
+        </div>
+
+        <h3 style="margin: 10px 0 6px; font-size: 16px;">Development Cost</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Payment Option</th>
+              <th>Cost (LKR)</th>
+              <th>Terms</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>One-Time Full Payment</td>
+              <td><strong>LKR 180,000</strong></td>
+              <td>Discounted rate when full amount is paid at once before or at project start.</td>
+            </tr>
+            <tr>
+              <td>Installment Plan</td>
+              <td><strong>LKR 195,000</strong></td>
+              <td>Total amount applicable when client chooses installment payments.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 style="margin: 18px 0 6px; font-size: 16px;">Development Payment Plan</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Payment Stage</th>
+              <th>Amount (LKR)</th>
+              <th>Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Initial Payment</td>
+              <td><strong>LKR 60,000</strong></td>
+              <td>Required before project starts.</td>
+            </tr>
+            <tr>
+              <td>Remaining Balance</td>
+              <td><strong>LKR 135,000</strong></td>
+              <td>Payable in 5 monthly installments (LKR 27,000 per month).</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 style="margin: 18px 0 6px; font-size: 16px;">Monthly Maintenance Cost</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Monthly Cost (LKR)</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Maintenance (Including Server Cost)</td>
+              <td><strong>LKR 6,000</strong></td>
+              <td>Includes server hosting, uptime monitoring, security updates, database, and storage. No separate server payment required.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 style="margin: 18px 0 6px; font-size: 16px;">Client-Managed External Charges</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Cost Type</th>
+              <th>Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>WhatsApp Cloud API Messaging</td>
+              <td>Variable</td>
+              <td>Paid directly by client based on WhatsApp message volume and Meta pricing.</td>
+            </tr>
+            <tr>
+              <td>PayHere Transaction Fee</td>
+              <td>Variable</td>
+              <td>Charged by gateway per transaction as per PayHere policy.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="note">
+          Development pricing: LKR 180,000 for one-time full payment, or LKR 195,000 on installment plan (Initial LKR 60,000 + 5 monthly installments of LKR 27,000).
+          Monthly maintenance: LKR 6,000 including server cost.
+          WhatsApp API charges are paid by the client separately.
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <span class="section-tag">06</span>
+          <h2>Acceptance Criteria</h2>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Area</th>
+              <th>Success Measure</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Sales Flow</td>
+              <td>Customer can browse products, checkout, and pay successfully.</td>
+            </tr>
+            <tr>
+              <td>Admin Operations</td>
+              <td>Admin roles can manage products, orders, and reports based on permissions.</td>
+            </tr>
+            <tr>
+              <td>Automation</td>
+              <td>Order event notifications are delivered through WhatsApp automation.</td>
+            </tr>
+            <tr>
+              <td>Stability</td>
+              <td>Existing website sections remain intact and responsive after integration.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <p class="footer">Prepared by Globevik for Speed Edge Auto Care | Proposal Version 1.2 | Confidential</p>
+    </main>
+  </body>
+</html>
