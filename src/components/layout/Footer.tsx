@@ -1,12 +1,20 @@
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
+import Link from "next/link";
 import { BUSINESS } from "@/lib/constants";
 
 const quickLinks = [
-  { label: "Home",         href: "#hero" },
-  { label: "About Us",     href: "#about" },
-  { label: "Our Services", href: "#services" },
-  { label: "Gallery",      href: "#gallery" },
-  { label: "Contact",      href: "#contact" },
+  { label: "Home",         href: "#hero", external: false },
+  { label: "About Us",     href: "#about", external: false },
+  { label: "Our Services", href: "#services", external: false },
+  { label: "Gallery",      href: "#gallery", external: false },
+  { label: "Contact",      href: "#contact", external: false },
+];
+
+const shopLinks = [
+  { label: "Shop",       href: "/shop" },
+  { label: "My Account", href: "/account" },
+  { label: "My Orders",  href: "/account/orders" },
+  { label: "Cart",       href: "/cart" },
 ];
 
 const services = [
@@ -40,7 +48,7 @@ export default function Footer() {
 
       {/* Main footer content */}
       <div className="container-base py-14">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
 
           {/* Brand column */}
           <div>
@@ -81,6 +89,24 @@ export default function Footer() {
                     <span className="w-4 h-px bg-white/20 group-hover:bg-gold group-hover:w-6 transition-all duration-300" />
                     {l.label}
                   </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Shop links */}
+          <div>
+            <h4 className="font-condensed text-[11px] uppercase tracking-widest text-white mb-5">Shop</h4>
+            <ul className="space-y-2.5">
+              {shopLinks.map((l) => (
+                <li key={l.href}>
+                  <Link
+                    href={l.href}
+                    className="text-secondary hover:text-gold transition-colors duration-200 text-sm flex items-center gap-2 group"
+                  >
+                    <span className="w-4 h-px bg-white/20 group-hover:bg-gold group-hover:w-6 transition-all duration-300" />
+                    {l.label}
+                  </Link>
                 </li>
               ))}
             </ul>

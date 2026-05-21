@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { bebasNeue, barlow, barlowCondensed } from "@/lib/fonts";
 import PWARegister from "@/components/PWARegister";
+import { Providers } from "@/components/providers";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -120,7 +121,7 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased" style={{ background: "var(--bg-base)", color: "var(--text-white)" }}>
         <PWARegister />
-        {children}
+        <Providers>{children}</Providers>
       </body>
     </html>
   );
