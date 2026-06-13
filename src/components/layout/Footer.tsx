@@ -18,8 +18,8 @@ import { BUSINESS } from "@/lib/constants";
 const storeLinks = [
   { label: "Home",             href: "/" },
   { label: "Shop",             href: "/shop" },
-  { label: "About",            href: "/#about" },
-  { label: "Contact",          href: "/#contact" },
+  { label: "About Us",         href: "/about" },
+  { label: "Contact Us",       href: "/contact" },
   { label: "Privacy Policy",   href: "/privacy" },
   { label: "Terms & Conditions", href: "/terms" },
 ];
@@ -36,7 +36,7 @@ const serviceLinks = [
 ];
 
 const helpLinks = [
-  { label: "Book Appointment", href: "/#contact" },
+  { label: "Book Appointment", href: "/contact" },
   { label: "FAQs",             href: "/faqs" },
   { label: "Shipping & Delivery", href: "/shipping" },
   { label: "Track Order",      href: "/account/orders" },
@@ -54,12 +54,12 @@ export default function Footer() {
             <div className="font-display text-xl font-bold text-white leading-tight">READY TO BOOK A SERVICE?</div>
             <div className="text-gray-400 text-sm mt-1">Our team is ready. Call or book online today.</div>
           </div>
-          <a
-            href="/#contact"
+          <Link
+            href="/contact"
             className="flex-shrink-0 bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-bold uppercase tracking-widest px-6 py-3 rounded transition-colors"
           >
             Book a Service
-          </a>
+          </Link>
         </div>
       </div>
 

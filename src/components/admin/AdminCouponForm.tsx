@@ -61,7 +61,7 @@ export function AdminCouponForm() {
     }
   };
 
-  const ic = "w-full rounded-lg px-3 py-2 text-sm text-[#F2F2F2] bg-[#1C1C21] border border-[#2A2A30] placeholder:text-[#55555F] outline-none focus:ring-1 focus:ring-[#E8A000] focus:border-[#E8A000]";
+  const ic = "w-full rounded-lg px-3 py-2 text-sm text-[#F2F2F2] bg-[#1C1C21] border border-[#2A2A30] placeholder:text-[#55555F] outline-none focus:ring-1 focus:ring-[#DC2626] focus:border-[#DC2626]";
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 max-w-2xl">
@@ -130,7 +130,7 @@ export function AdminCouponForm() {
           </div>
         </div>
         <label className="flex items-center gap-2 text-sm text-[#888899] cursor-pointer">
-          <input {...register("isActive")} type="checkbox" className="accent-[#E8A000]" />
+          <input {...register("isActive")} type="checkbox" className="accent-[#DC2626]" />
           Active (usable at checkout)
         </label>
       </section>
@@ -139,7 +139,7 @@ export function AdminCouponForm() {
         <button
           type="submit"
           disabled={isLoading}
-          className="flex items-center gap-2 bg-[#E8A000] hover:bg-[#C07800] text-black font-semibold px-6 py-2.5 rounded-lg transition-colors disabled:opacity-60"
+          className="flex items-center gap-2 bg-[#DC2626] hover:bg-[#B91C1C] text-white font-semibold px-6 py-2.5 rounded-lg transition-colors disabled:opacity-60"
         >
           {isLoading && <Loader2 size={16} className="animate-spin" />}
           Create Coupon

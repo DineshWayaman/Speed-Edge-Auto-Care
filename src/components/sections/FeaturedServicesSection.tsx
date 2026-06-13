@@ -55,23 +55,23 @@ export default function FeaturedServicesSection() {
         </div>
 
         {/* Book appointment banner */}
-        <div className="mt-7 rounded-2xl bg-[#111827] overflow-hidden">
+        <div className="mt-7 rounded-2xl bg-gradient-to-r from-[#DC2626] to-[#B91C1C] overflow-hidden shadow-lg shadow-red-200">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 px-6 py-5">
             <div className="text-center sm:text-left">
               <p className="text-white font-bold text-base">Ready to Book a Service?</p>
-              <p className="text-gray-400 text-sm mt-0.5">Call us or fill the form — we respond within 30 minutes.</p>
+              <p className="text-red-100 text-sm mt-0.5">Call us or fill the form — we respond within 30 minutes.</p>
             </div>
             <div className="flex gap-2 flex-shrink-0">
               <a
                 href={`tel:+94711234567`}
-                className="flex items-center gap-2 bg-white text-gray-900 text-xs font-bold uppercase tracking-wide px-5 py-2.5 rounded-lg hover:bg-gray-100 transition-colors"
+                className="flex items-center gap-2 bg-white text-[#DC2626] text-xs font-bold uppercase tracking-wide px-5 py-2.5 rounded-lg hover:bg-red-50 transition-colors shadow-sm"
               >
                 <Phone className="w-3.5 h-3.5" />
                 Call Now
               </a>
               <a
                 href="#contact"
-                className="flex items-center gap-2 bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-bold uppercase tracking-wide px-5 py-2.5 rounded-lg transition-colors"
+                className="flex items-center gap-2 bg-white/15 hover:bg-white/25 border border-white/30 text-white text-xs font-bold uppercase tracking-wide px-5 py-2.5 rounded-lg transition-colors"
               >
                 Book Online
               </a>

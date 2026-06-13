@@ -54,8 +54,8 @@ export function ResetPasswordForm() {
   if (!token) {
     return (
       <div className="text-center space-y-4">
-        <p className="text-[#888899]">Invalid reset link.</p>
-        <Link href="/forgot-password" className="text-[#E8A000] hover:underline text-sm">
+        <p className="text-gray-500">Invalid reset link.</p>
+        <Link href="/forgot-password" className="text-[#DC2626] hover:underline text-sm">
           Request a new one
         </Link>
       </div>
@@ -67,7 +67,7 @@ export function ResetPasswordForm() {
       <input type="hidden" {...register("token")} />
 
       <div className="space-y-1">
-        <label className="block text-sm font-medium text-[#F2F2F2]">New password</label>
+        <label className="block text-sm font-medium text-gray-900">New password</label>
         <div className="relative">
           <input
             {...register("password")}
@@ -78,7 +78,7 @@ export function ResetPasswordForm() {
           <button
             type="button"
             onClick={() => setShowPassword((v) => !v)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-[#888899] hover:text-[#F2F2F2]"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-900"
             aria-label={showPassword ? "Hide password" : "Show password"}
           >
             {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -88,7 +88,7 @@ export function ResetPasswordForm() {
       </div>
 
       <div className="space-y-1">
-        <label className="block text-sm font-medium text-[#F2F2F2]">Confirm password</label>
+        <label className="block text-sm font-medium text-gray-900">Confirm password</label>
         <input
           {...register("confirmPassword")}
           type="password"
@@ -103,7 +103,7 @@ export function ResetPasswordForm() {
       <button
         type="submit"
         disabled={isLoading}
-        className="w-full flex items-center justify-center gap-2 bg-[#E8A000] hover:bg-[#C07800] text-black font-semibold py-2.5 rounded-lg transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+        className="w-full flex items-center justify-center gap-2 bg-[#DC2626] hover:bg-[#B91C1C] text-white font-semibold py-2.5 rounded-lg transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
       >
         {isLoading && <Loader2 size={16} className="animate-spin" />}
         Set new password
@@ -113,4 +113,4 @@ export function ResetPasswordForm() {
 }
 
 const inputClass =
-  "w-full rounded-lg px-3 py-2.5 text-sm text-[#F2F2F2] bg-[#1C1C21] border border-[#2A2A30] placeholder:text-[#55555F] outline-none transition-colors focus:ring-1 focus:ring-[#E8A000] focus:border-[#E8A000]";
+  "w-full rounded-lg px-3 py-2.5 text-sm text-gray-900 bg-white border border-gray-200 placeholder:text-gray-400 outline-none transition-colors focus:ring-1 focus:ring-[#DC2626] focus:border-[#DC2626]";

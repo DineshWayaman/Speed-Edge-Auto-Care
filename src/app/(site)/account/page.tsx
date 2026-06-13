@@ -38,41 +38,41 @@ export default async function AccountOverviewPage() {
           { label: "Total Spent", value: formatLKR(totalSpent) },
           { label: "Saved Addresses", value: addressCount.toString() },
         ].map((s) => (
-          <div key={s.label} className="rounded-xl border border-[#1C1C21] bg-[#111114] p-4">
-            <p className="text-xs text-[#888899]">{s.label}</p>
-            <p className="text-xl font-semibold text-[#F2F2F2] mt-1">{s.value}</p>
+          <div key={s.label} className="rounded-xl border border-gray-100 bg-white p-4">
+            <p className="text-xs text-gray-500">{s.label}</p>
+            <p className="text-xl font-semibold text-gray-900 mt-1">{s.value}</p>
           </div>
         ))}
       </div>
 
       {/* Recent orders */}
-      <section className="rounded-xl border border-[#1C1C21] bg-[#111114] overflow-hidden">
-        <div className="px-4 py-3.5 border-b border-[#1C1C21] flex items-center justify-between">
-          <h2 className="font-display text-lg text-[#F2F2F2]">Recent Orders</h2>
-          <Link href="/account/orders" className="text-xs text-[#E8A000] hover:underline">View all</Link>
+      <section className="rounded-xl border border-gray-100 bg-white overflow-hidden">
+        <div className="px-4 py-3.5 border-b border-gray-100 flex items-center justify-between">
+          <h2 className="font-display text-lg text-gray-900">Recent Orders</h2>
+          <Link href="/account/orders" className="text-xs text-[#DC2626] hover:underline">View all</Link>
         </div>
         {orders.length === 0 ? (
           <div className="px-4 py-8 text-center">
-            <p className="text-[#888899] text-sm mb-3">You have no orders yet.</p>
-            <Link href="/shop" className="text-sm bg-[#E8A000] hover:bg-[#C07800] text-black font-semibold px-4 py-2 rounded-lg transition-colors">
+            <p className="text-gray-500 text-sm mb-3">You have no orders yet.</p>
+            <Link href="/shop" className="text-sm bg-[#DC2626] hover:bg-[#B91C1C] text-white font-semibold px-4 py-2 rounded-lg transition-colors">
               Start Shopping
             </Link>
           </div>
         ) : (
-          <div className="divide-y divide-[#1C1C21]">
+          <div className="divide-y divide-gray-100">
             {orders.map((o) => (
               <div key={o.orderNumber} className="px-4 py-3 flex items-center justify-between gap-3">
                 <div>
-                  <Link href={`/orders/${o.orderNumber}`} className="text-sm font-mono text-[#E8A000] hover:underline">
+                  <Link href={`/orders/${o.orderNumber}`} className="text-sm font-mono text-[#DC2626] hover:underline">
                     {o.orderNumber}
                   </Link>
-                  <p className="text-xs text-[#888899] mt-0.5">
+                  <p className="text-xs text-gray-500 mt-0.5">
                     {o.items.reduce((s, i) => s + i.quantity, 0)} items · {new Date(o.createdAt).toLocaleDateString("en-LK")}
                   </p>
                 </div>
                 <div className="flex items-center gap-3">
                   <OrderStatusBadge status={o.status as OrderStatus} />
-                  <span className="text-sm text-[#F2F2F2] font-medium">{formatLKR(o.totalCents)}</span>
+                  <span className="text-sm text-gray-900 font-medium">{formatLKR(o.totalCents)}</span>
                 </div>
               </div>
             ))}
@@ -91,10 +91,10 @@ export default async function AccountOverviewPage() {
           <Link
             key={l.href}
             href={l.href}
-            className="rounded-xl border border-[#1C1C21] bg-[#111114] hover:border-[#E8A000]/30 hover:bg-[#E8A000]/5 p-4 transition-colors group"
+            className="rounded-xl border border-gray-100 bg-white hover:border-red-200 hover:bg-red-50/50 p-4 transition-colors group"
           >
-            <p className="text-sm font-medium text-[#F2F2F2] group-hover:text-[#E8A000] transition-colors">{l.label}</p>
-            <p className="text-xs text-[#888899] mt-0.5">{l.desc}</p>
+            <p className="text-sm font-medium text-gray-900 group-hover:text-[#DC2626] transition-colors">{l.label}</p>
+            <p className="text-xs text-gray-500 mt-0.5">{l.desc}</p>
           </Link>
         ))}
       </div>

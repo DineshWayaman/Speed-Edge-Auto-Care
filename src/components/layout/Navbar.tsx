@@ -15,6 +15,10 @@ import { BUSINESS, SERVICES } from "@/lib/constants";
 import { useCartStore } from "@/store/cartStore";
 import { useShallow } from "zustand/react/shallow";
 
+interface NavGrandChild { id: string; name: string; slug: string; }
+interface NavChild { id: string; name: string; slug: string; children: NavGrandChild[]; }
+interface NavRootCategory { id: string; name: string; slug: string; children: NavChild[]; }
+
 const SERVICE_ICONS: Record<string, React.ReactNode> = {
   maintenance: <Wrench className="w-4 h-4" />,
   repairs:     <Wrench className="w-4 h-4" />,
@@ -30,6 +34,9 @@ export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen]         = useState(false);
   const [servicesOpen, setServicesOpen]         = useState(false);
+  const [categoriesOpen, setCategoriesOpen]     = useState(false);
+  const [mobileCatsOpen, setMobileCatsOpen]     = useState(false);
+  const [navCategories, setNavCategories]       = useState<NavRootCategory[]>([]);
   const [searchQuery, setSearchQuery]           = useState("");
   const pathname  = usePathname();
   const router    = useRouter();
@@ -40,13 +47,17 @@ export default function Navbar() {
 
   const isHome = pathname === "/";
 
-  const servicesRef = useRef<HTMLDivElement>(null);
-  const userRef     = useRef<HTMLDivElement>(null);
+  const servicesRef   = useRef<HTMLDivElement>(null);
+  const categoriesRef = useRef<HTMLDivElement>(null);
+  const userRef       = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handler = (e: MouseEvent) => {
       if (servicesRef.current && !servicesRef.current.contains(e.target as Node)) {
         setServicesOpen(false);
+      }
+      if (categoriesRef.current && !categoriesRef.current.contains(e.target as Node)) {
+        setCategoriesOpen(false);
       }
       if (userRef.current && !userRef.current.contains(e.target as Node)) {
         setUserMenuOpen(false);
@@ -54,6 +65,13 @@ export default function Navbar() {
     };
     document.addEventListener("mousedown", handler);
     return () => document.removeEventListener("mousedown", handler);
+  }, []);
+
+  useEffect(() => {
+    fetch("/api/categories")
+      .then((r) => r.json())
+      .then(setNavCategories)
+      .catch(() => {});
   }, []);
 
   const handleSearch = (e: React.FormEvent) => {
@@ -275,11 +293,75 @@ export default function Navbar() {
               </AnimatePresence>
             </div>
 
+            {/* Categories mega-menu */}
+            <div className="relative" ref={categoriesRef}>
+              <button
+                onMouseEnter={() => setCategoriesOpen(true)}
+                onMouseLeave={() => setCategoriesOpen(false)}
+                className={`flex items-center gap-1 px-4 py-3 text-sm font-semibold border-b-2 transition-colors ${
+                  pathname.startsWith("/shop/category")
+                    ? "text-[#DC2626] border-[#DC2626]"
+                    : "text-gray-700 hover:text-[#DC2626] border-transparent hover:border-red-200"
+                }`}
+              >
+                CATEGORIES <ChevronDown className={`w-3.5 h-3.5 transition-transform ${categoriesOpen ? "rotate-180" : ""}`} />
+              </button>
+              <AnimatePresence>
+                {categoriesOpen && navCategories.length > 0 && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.15 }}
+                    onMouseEnter={() => setCategoriesOpen(true)}
+                    onMouseLeave={() => setCategoriesOpen(false)}
+                    className="absolute left-0 top-full bg-white border border-gray-100 rounded-xl shadow-xl z-50 p-5 min-w-[580px]"
+                  >
+                    <div className="grid grid-cols-4 gap-5">
+                      {navCategories.map((root) => (
+                        <div key={root.slug}>
+                          <Link
+                            href={`/shop/category/${root.slug}`}
+                            onClick={() => setCategoriesOpen(false)}
+                            className="block text-[11px] font-bold uppercase tracking-wider text-[#DC2626] mb-2.5 hover:underline"
+                          >
+                            {root.name}
+                          </Link>
+                          <ul className="space-y-1">
+                            {root.children.map((child) => (
+                              <li key={child.slug}>
+                                <Link
+                                  href={`/shop/category/${root.slug}/${child.slug}`}
+                                  onClick={() => setCategoriesOpen(false)}
+                                  className="block text-sm text-gray-600 hover:text-[#DC2626] transition-colors py-0.5"
+                                >
+                                  {child.name}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="mt-4 pt-3 border-t border-gray-100">
+                      <Link
+                        href="/shop"
+                        onClick={() => setCategoriesOpen(false)}
+                        className="text-xs text-gray-400 hover:text-[#DC2626] transition-colors font-medium"
+                      >
+                        View all products →
+                      </Link>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
             {/* Shop */}
             <Link
               href="/shop"
               className={`px-4 py-3 text-sm font-semibold transition-colors border-b-2 ${
-                pathname.startsWith("/shop")
+                pathname === "/shop"
                   ? "text-[#DC2626] border-[#DC2626]"
                   : "text-gray-700 hover:text-[#DC2626] border-transparent hover:border-red-200"
               }`}
@@ -287,39 +369,39 @@ export default function Navbar() {
               SHOP
             </Link>
 
-            {/* Gallery */}
-            <a
-              href={isHome ? "#gallery" : "/#gallery"}
-              className="px-4 py-3 text-sm font-semibold text-gray-700 hover:text-[#DC2626] border-b-2 border-transparent hover:border-red-200 transition-colors"
-            >
-              GALLERY
-            </a>
-
             {/* About */}
-            <a
-              href={isHome ? "#about" : "/#about"}
-              className="px-4 py-3 text-sm font-semibold text-gray-700 hover:text-[#DC2626] border-b-2 border-transparent hover:border-red-200 transition-colors"
+            <Link
+              href="/about"
+              className={`px-4 py-3 text-sm font-semibold transition-colors border-b-2 ${
+                pathname === "/about"
+                  ? "text-[#DC2626] border-[#DC2626]"
+                  : "text-gray-700 hover:text-[#DC2626] border-transparent hover:border-red-200"
+              }`}
             >
               ABOUT
-            </a>
+            </Link>
 
             {/* Contact */}
-            <a
-              href={isHome ? "#contact" : "/#contact"}
-              className="px-4 py-3 text-sm font-semibold text-gray-700 hover:text-[#DC2626] border-b-2 border-transparent hover:border-red-200 transition-colors"
+            <Link
+              href="/contact"
+              className={`px-4 py-3 text-sm font-semibold transition-colors border-b-2 ${
+                pathname === "/contact"
+                  ? "text-[#DC2626] border-[#DC2626]"
+                  : "text-gray-700 hover:text-[#DC2626] border-transparent hover:border-red-200"
+              }`}
             >
               CONTACT
-            </a>
+            </Link>
           </nav>
 
           {/* Book appointment CTA */}
-          <a
-            href={isHome ? "#contact" : "/#contact"}
+          <Link
+            href="/contact"
             className="flex items-center gap-2 bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-bold uppercase tracking-widest px-5 py-2.5 rounded transition-colors my-1.5"
           >
             <Phone className="w-3.5 h-3.5" />
             Book Appointment
-          </a>
+          </Link>
         </div>
       </div>
 
@@ -354,9 +436,8 @@ export default function Navbar() {
                 { label: "Home", href: "/" },
                 { label: "Services", href: isHome ? "#services" : "/#services" },
                 { label: "Shop", href: "/shop" },
-                { label: "Gallery", href: isHome ? "#gallery" : "/#gallery" },
-                { label: "About", href: isHome ? "#about" : "/#about" },
-                { label: "Contact", href: isHome ? "#contact" : "/#contact" },
+                { label: "About", href: "/about" },
+                { label: "Contact", href: "/contact" },
               ].map(({ label, href }, i) => (
                 <motion.div
                   key={label}
@@ -386,15 +467,53 @@ export default function Navbar() {
                 </motion.div>
               ))}
 
+              {/* Mobile categories */}
+              {navCategories.length > 0 && (
+                <motion.div initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.24 }}>
+                  <button
+                    onClick={() => setMobileCatsOpen((o) => !o)}
+                    className="flex items-center justify-between w-full py-3 px-3 text-gray-700 hover:text-[#DC2626] hover:bg-red-50 rounded-md transition-all"
+                  >
+                    <span className="text-sm font-semibold">Categories</span>
+                    <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform ${mobileCatsOpen ? "rotate-180" : ""}`} />
+                  </button>
+                  {mobileCatsOpen && (
+                    <div className="ml-3 mt-1 space-y-1 border-l-2 border-red-100 pl-3">
+                      {navCategories.map((root) => (
+                        <div key={root.slug}>
+                          <Link
+                            href={`/shop/category/${root.slug}`}
+                            onClick={() => { setIsMobileMenuOpen(false); setMobileCatsOpen(false); }}
+                            className="block py-1.5 text-sm font-semibold text-[#DC2626]"
+                          >
+                            {root.name}
+                          </Link>
+                          {root.children.map((child) => (
+                            <Link
+                              key={child.slug}
+                              href={`/shop/category/${root.slug}/${child.slug}`}
+                              onClick={() => { setIsMobileMenuOpen(false); setMobileCatsOpen(false); }}
+                              className="block py-1 text-sm text-gray-600 hover:text-[#DC2626] pl-3 transition-colors"
+                            >
+                              {child.name}
+                            </Link>
+                          ))}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </motion.div>
+              )}
+
               {/* Mobile book appointment */}
-              <a
-                href={isHome ? "#contact" : "/#contact"}
+              <Link
+                href="/contact"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="flex items-center justify-center gap-2 mt-3 py-3 bg-[#DC2626] hover:bg-[#B91C1C] text-white text-sm font-bold uppercase tracking-wider rounded-md transition-colors"
               >
                 <Phone className="w-4 h-4" />
                 Book Appointment
-              </a>
+              </Link>
 
               {/* Auth */}
               <div className="pt-3 border-t border-gray-100 space-y-0.5">

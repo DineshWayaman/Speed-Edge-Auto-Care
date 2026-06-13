@@ -15,7 +15,7 @@ export default async function AccountProfilePage() {
 
   return (
     <div className="space-y-4">
-      <h2 className="font-display text-xl text-[#F2F2F2]">Edit Profile</h2>
+      <h2 className="font-display text-xl text-gray-900">Edit Profile</h2>
       <ProfileForm user={user!} />
     </div>
   );

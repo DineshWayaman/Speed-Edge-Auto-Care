@@ -70,36 +70,36 @@ export function AddressesClient({ addresses: initial }: { addresses: Address[] }
     }
   };
 
-  const ic = "w-full rounded-lg px-3 py-2 text-sm text-[#F2F2F2] bg-[#1C1C21] border border-[#2A2A30] placeholder:text-[#55555F] outline-none focus:ring-1 focus:ring-[#E8A000] focus:border-[#E8A000]";
+  const ic = "w-full rounded-lg px-3 py-2 text-sm text-gray-900 bg-gray-100 border border-gray-200 placeholder:text-gray-400 outline-none focus:ring-1 focus:ring-[#DC2626] focus:border-[#DC2626]";
 
   return (
     <div className="space-y-4">
       {addresses.length === 0 && !showForm && (
-        <div className="rounded-xl border border-[#1C1C21] bg-[#111114] p-8 text-center text-[#888899] text-sm">
+        <div className="rounded-xl border border-gray-100 bg-white p-8 text-center text-gray-500 text-sm">
           No saved addresses yet.
         </div>
       )}
 
       {addresses.map((addr) => (
-        <div key={addr.id} className="rounded-xl border border-[#1C1C21] bg-[#111114] p-4">
+        <div key={addr.id} className="rounded-xl border border-gray-100 bg-white p-4">
           <div className="flex items-start justify-between gap-2">
             <div>
               <div className="flex items-center gap-2">
-                <p className="text-sm font-medium text-[#F2F2F2]">{addr.label ?? "Address"}</p>
+                <p className="text-sm font-medium text-gray-900">{addr.label ?? "Address"}</p>
                 {addr.isDefault && (
-                  <span className="text-xs bg-[#E8A000]/10 text-[#E8A000] px-1.5 py-0.5 rounded-full">Default</span>
+                  <span className="text-xs bg-[#DC2626]/10 text-[#DC2626] px-1.5 py-0.5 rounded-full">Default</span>
                 )}
               </div>
-              <p className="text-sm text-[#888899] mt-1">{addr.recipientName}</p>
-              <p className="text-sm text-[#888899]">{addr.line1}{addr.line2 && `, ${addr.line2}`}</p>
-              <p className="text-sm text-[#888899]">{addr.city}, {addr.district}{addr.postalCode && ` ${addr.postalCode}`}</p>
+              <p className="text-sm text-gray-500 mt-1">{addr.recipientName}</p>
+              <p className="text-sm text-gray-500">{addr.line1}{addr.line2 && `, ${addr.line2}`}</p>
+              <p className="text-sm text-gray-500">{addr.city}, {addr.district}{addr.postalCode && ` ${addr.postalCode}`}</p>
             </div>
             <div className="flex gap-1.5 shrink-0">
               {!addr.isDefault && (
                 <button
                   onClick={() => setDefault(addr.id)}
                   title="Set as default"
-                  className="w-8 h-8 flex items-center justify-center rounded-lg text-[#888899] hover:text-[#E8A000] hover:bg-[#E8A000]/10 transition-colors"
+                  className="w-8 h-8 flex items-center justify-center rounded-lg text-gray-500 hover:text-[#DC2626] hover:bg-[#DC2626]/10 transition-colors"
                 >
                   <Star size={14} />
                 </button>
@@ -107,7 +107,7 @@ export function AddressesClient({ addresses: initial }: { addresses: Address[] }
               <button
                 onClick={() => deleteAddress(addr.id)}
                 disabled={deletingId === addr.id}
-                className="w-8 h-8 flex items-center justify-center rounded-lg text-[#888899] hover:text-red-400 hover:bg-red-400/10 transition-colors disabled:opacity-50"
+                className="w-8 h-8 flex items-center justify-center rounded-lg text-gray-500 hover:text-red-400 hover:bg-red-400/10 transition-colors disabled:opacity-50"
               >
                 {deletingId === addr.id ? <Loader2 size={14} className="animate-spin" /> : <Trash2 size={14} />}
               </button>
@@ -117,34 +117,34 @@ export function AddressesClient({ addresses: initial }: { addresses: Address[] }
       ))}
 
       {showForm ? (
-        <form onSubmit={handleSubmit(addAddress)} className="rounded-xl border border-[#E8A000]/20 bg-[#111114] p-5 space-y-4">
-          <h3 className="font-display text-lg text-[#F2F2F2]">New Address</h3>
+        <form onSubmit={handleSubmit(addAddress)} className="rounded-xl border border-[#DC2626]/20 bg-white p-5 space-y-4">
+          <h3 className="font-display text-lg text-gray-900">New Address</h3>
           <div className="grid sm:grid-cols-2 gap-3">
             <div className="space-y-1">
-              <label className="text-xs font-medium text-[#F2F2F2]">Label</label>
+              <label className="text-xs font-medium text-gray-900">Label</label>
               <input {...register("label")} className={ic} placeholder="Home / Office" />
             </div>
             <div className="space-y-1">
-              <label className="text-xs font-medium text-[#F2F2F2]">Recipient Name *</label>
+              <label className="text-xs font-medium text-gray-900">Recipient Name *</label>
               <input {...register("recipientName")} className={ic} />
               {errors.recipientName && <p className="text-xs text-red-400">{errors.recipientName.message}</p>}
             </div>
             <div className="sm:col-span-2 space-y-1">
-              <label className="text-xs font-medium text-[#F2F2F2]">Address Line 1 *</label>
+              <label className="text-xs font-medium text-gray-900">Address Line 1 *</label>
               <input {...register("line1")} className={ic} placeholder="Street address" />
               {errors.line1 && <p className="text-xs text-red-400">{errors.line1.message}</p>}
             </div>
             <div className="sm:col-span-2 space-y-1">
-              <label className="text-xs font-medium text-[#F2F2F2]">Address Line 2</label>
+              <label className="text-xs font-medium text-gray-900">Address Line 2</label>
               <input {...register("line2")} className={ic} placeholder="Apartment, suite, etc." />
             </div>
             <div className="space-y-1">
-              <label className="text-xs font-medium text-[#F2F2F2]">City *</label>
+              <label className="text-xs font-medium text-gray-900">City *</label>
               <input {...register("city")} className={ic} />
               {errors.city && <p className="text-xs text-red-400">{errors.city.message}</p>}
             </div>
             <div className="space-y-1">
-              <label className="text-xs font-medium text-[#F2F2F2]">District *</label>
+              <label className="text-xs font-medium text-gray-900">District *</label>
               <select {...register("district")} className={ic}>
                 <option value="">Select district</option>
                 {SRI_LANKA_DISTRICTS.map((d) => <option key={d} value={d}>{d}</option>)}
@@ -152,19 +152,19 @@ export function AddressesClient({ addresses: initial }: { addresses: Address[] }
               {errors.district && <p className="text-xs text-red-400">{errors.district.message}</p>}
             </div>
             <div className="space-y-1">
-              <label className="text-xs font-medium text-[#F2F2F2]">Postal Code</label>
+              <label className="text-xs font-medium text-gray-900">Postal Code</label>
               <input {...register("postalCode")} className={ic} />
             </div>
           </div>
-          <label className="flex items-center gap-2 text-sm text-[#888899] cursor-pointer">
-            <input {...register("isDefault")} type="checkbox" className="accent-[#E8A000]" />
+          <label className="flex items-center gap-2 text-sm text-gray-500 cursor-pointer">
+            <input {...register("isDefault")} type="checkbox" className="accent-[#DC2626]" />
             Set as default address
           </label>
           <div className="flex gap-3">
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex items-center gap-2 bg-[#E8A000] hover:bg-[#C07800] text-black font-semibold px-5 py-2 rounded-lg transition-colors disabled:opacity-60 text-sm"
+              className="flex items-center gap-2 bg-[#DC2626] hover:bg-[#B91C1C] text-white font-semibold px-5 py-2 rounded-lg transition-colors disabled:opacity-60 text-sm"
             >
               {isSubmitting && <Loader2 size={14} className="animate-spin" />}
               Save Address
@@ -172,7 +172,7 @@ export function AddressesClient({ addresses: initial }: { addresses: Address[] }
             <button
               type="button"
               onClick={() => { setShowForm(false); reset(); }}
-              className="text-sm text-[#888899] hover:text-[#F2F2F2] transition-colors"
+              className="text-sm text-gray-500 hover:text-gray-900 transition-colors"
             >
               Cancel
             </button>
@@ -181,7 +181,7 @@ export function AddressesClient({ addresses: initial }: { addresses: Address[] }
       ) : (
         <button
           onClick={() => setShowForm(true)}
-          className="flex items-center gap-2 text-sm text-[#888899] hover:text-[#E8A000] border border-dashed border-[#2A2A30] hover:border-[#E8A000]/40 px-4 py-3 rounded-xl w-full justify-center transition-colors"
+          className="flex items-center gap-2 text-sm text-gray-500 hover:text-[#DC2626] border border-dashed border-gray-200 hover:border-[#DC2626]/40 px-4 py-3 rounded-xl w-full justify-center transition-colors"
         >
           <Plus size={15} /> Add New Address
         </button>

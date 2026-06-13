@@ -47,33 +47,33 @@ export function ProfileForm({ user }: Props) {
     }
   };
 
-  const ic = "w-full rounded-lg px-3 py-2 text-sm text-[#F2F2F2] bg-[#1C1C21] border border-[#2A2A30] placeholder:text-[#55555F] outline-none focus:ring-1 focus:ring-[#E8A000] focus:border-[#E8A000]";
+  const ic = "w-full rounded-lg px-3 py-2 text-sm text-gray-900 bg-gray-100 border border-gray-200 placeholder:text-gray-400 outline-none focus:ring-1 focus:ring-[#DC2626] focus:border-[#DC2626]";
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="rounded-xl border border-[#1C1C21] bg-[#111114] p-5 space-y-4 max-w-lg">
+    <form onSubmit={handleSubmit(onSubmit)} className="rounded-xl border border-gray-100 bg-white p-5 space-y-4 max-w-lg">
       <div className="space-y-1">
-        <label className="text-xs font-medium text-[#F2F2F2]">Full Name *</label>
+        <label className="text-xs font-medium text-gray-900">Full Name *</label>
         <input {...register("name")} className={ic} />
         {errors.name && <p className="text-xs text-red-400">{errors.name.message}</p>}
       </div>
       <div className="space-y-1">
-        <label className="text-xs font-medium text-[#F2F2F2]">Email</label>
+        <label className="text-xs font-medium text-gray-900">Email</label>
         <input value={user.email} disabled className={`${ic} opacity-50 cursor-not-allowed`} />
-        <p className="text-xs text-[#555569]">Email cannot be changed.</p>
+        <p className="text-xs text-gray-400">Email cannot be changed.</p>
       </div>
       <div className="space-y-1">
-        <label className="text-xs font-medium text-[#F2F2F2]">WhatsApp *</label>
+        <label className="text-xs font-medium text-gray-900">WhatsApp *</label>
         <input {...register("whatsapp")} className={ic} placeholder="+94XXXXXXXXX" />
         {errors.whatsapp && <p className="text-xs text-red-400">{errors.whatsapp.message}</p>}
       </div>
       <div className="space-y-1">
-        <label className="text-xs font-medium text-[#F2F2F2]">Phone (optional)</label>
+        <label className="text-xs font-medium text-gray-900">Phone (optional)</label>
         <input {...register("phone")} className={ic} placeholder="0XX XXXXXXX" />
       </div>
       <button
         type="submit"
         disabled={loading}
-        className="flex items-center gap-2 bg-[#E8A000] hover:bg-[#C07800] text-black font-semibold px-5 py-2.5 rounded-lg transition-colors disabled:opacity-60"
+        className="flex items-center gap-2 bg-[#DC2626] hover:bg-[#B91C1C] text-white font-semibold px-5 py-2.5 rounded-lg transition-colors disabled:opacity-60"
       >
         {loading && <Loader2 size={15} className="animate-spin" />}
         Save Changes

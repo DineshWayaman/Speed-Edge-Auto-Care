@@ -28,8 +28,8 @@ export function AccountNav() {
                 href={href}
                 className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-colors ${
                   active
-                    ? "bg-[#E8A000]/10 text-[#E8A000] font-medium"
-                    : "text-[#888899] hover:text-[#F2F2F2] hover:bg-white/5"
+                    ? "bg-[#DC2626]/10 text-[#DC2626] font-medium"
+                    : "text-gray-500 hover:text-gray-900 hover:bg-gray-50"
                 }`}
               >
                 <Icon size={15} />
@@ -51,8 +51,8 @@ export function AccountNav() {
                 href={href}
                 className={`px-3 py-1.5 rounded-lg text-sm whitespace-nowrap transition-colors ${
                   active
-                    ? "bg-[#E8A000]/10 text-[#E8A000] font-medium"
-                    : "text-[#888899] hover:text-[#F2F2F2] hover:bg-white/5"
+                    ? "bg-[#DC2626]/10 text-[#DC2626] font-medium"
+                    : "text-gray-500 hover:text-gray-900 hover:bg-gray-50"
                 }`}
               >
                 {label}

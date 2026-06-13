@@ -39,9 +39,9 @@ export function ProductCard({ product }: ProductCardProps) {
 
   return (
     <Link href={`/shop/${product.slug}`} className="group block">
-      <div className="rounded-xl overflow-hidden border border-[#1C1C21] bg-[#111114] transition-all hover:border-[#E8A000]/30 hover:shadow-gold-sm">
+      <div className="rounded-xl overflow-hidden border border-gray-100 bg-white transition-all hover:border-red-200 hover:shadow-md">
         {/* Image */}
-        <div className="relative aspect-square overflow-hidden bg-[#1C1C21]">
+        <div className="relative aspect-square overflow-hidden bg-gray-50">
           {image && !imgError ? (
             <Image
               src={image.url}
@@ -52,19 +52,19 @@ export function ProductCard({ product }: ProductCardProps) {
               onError={() => setImgError(true)}
             />
           ) : (
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[#1C1C21]">
-              <ImageOff className="w-8 h-8 text-[#2A2A30]" />
-              <span className="text-xs text-[#3A3A42]">No image</span>
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gray-50">
+              <ImageOff className="w-8 h-8 text-gray-200" />
+              <span className="text-xs text-gray-300">No image</span>
             </div>
           )}
           {product.isNew && (
-            <span className="absolute top-2 left-2 text-xs font-semibold bg-[#E8A000] text-black px-2 py-0.5 rounded">
+            <span className="absolute top-2 left-2 text-[10px] font-bold bg-green-500 text-white px-2 py-0.5 rounded">
               NEW
             </span>
           )}
           {outOfStock && (
-            <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
-              <span className="text-xs font-semibold text-[#888899] uppercase tracking-wider">
+            <div className="absolute inset-0 bg-white/70 flex items-center justify-center">
+              <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider">
                 Out of stock
               </span>
             </div>
@@ -73,8 +73,8 @@ export function ProductCard({ product }: ProductCardProps) {
 
         {/* Info */}
         <div className="p-3">
-          <p className="text-xs text-[#888899] mb-1">{product.category.name}</p>
-          <h3 className="text-sm font-medium text-[#F2F2F2] line-clamp-2 mb-2 leading-snug">
+          <p className="text-[10px] text-gray-400 mb-1 uppercase tracking-wide font-semibold">{product.category.name}</p>
+          <h3 className="text-sm font-semibold text-gray-800 group-hover:text-[#DC2626] transition-colors line-clamp-2 mb-2 leading-snug">
             {product.name}
           </h3>
           <div className="flex items-center justify-between gap-2">
@@ -86,7 +86,7 @@ export function ProductCard({ product }: ProductCardProps) {
             <button
               onClick={handleAddToCart}
               disabled={outOfStock}
-              className="p-2 rounded-lg bg-[#E8A000] hover:bg-[#C07800] text-black transition-colors disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
+              className="p-2 rounded-lg bg-[#DC2626] hover:bg-[#B91C1C] text-white transition-colors disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
               aria-label={`Add ${product.name} to cart`}
             >
               <ShoppingCart size={14} />

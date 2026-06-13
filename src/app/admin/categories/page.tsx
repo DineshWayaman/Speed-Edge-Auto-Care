@@ -21,7 +21,7 @@ export default async function AdminCategoriesPage() {
         <h1 className="font-display text-3xl text-[#F2F2F2]">Categories</h1>
         <Link
           href="/admin/categories/new"
-          className="flex items-center gap-1.5 text-sm bg-[#E8A000] hover:bg-[#C07800] text-black font-semibold px-4 py-2 rounded-lg transition-colors"
+          className="flex items-center gap-1.5 text-sm bg-[#DC2626] hover:bg-[#B91C1C] text-white font-semibold px-4 py-2 rounded-lg transition-colors"
         >
           <Plus size={14} /> Add Category
         </Link>
@@ -48,12 +48,12 @@ export default async function AdminCategoriesPage() {
                   </span>
                 </td>
                 <td className="px-4 py-3">
-                  <Link href={`/admin/categories/${cat.id}`} className="text-xs text-[#E8A000] hover:underline">Edit</Link>
+                  <Link href={`/admin/categories/${cat.id}`} className="text-xs text-[#DC2626] hover:underline">Edit</Link>
                 </td>
               </tr>
             ))}
             {categories.length === 0 && (
-              <tr><td colSpan={5} className="px-4 py-8 text-center text-[#888899]">No categories yet. <Link href="/admin/categories/new" className="text-[#E8A000] hover:underline">Add one</Link></td></tr>
+              <tr><td colSpan={5} className="px-4 py-8 text-center text-[#888899]">No categories yet. <Link href="/admin/categories/new" className="text-[#DC2626] hover:underline">Add one</Link></td></tr>
             )}
           </tbody>
         </table>

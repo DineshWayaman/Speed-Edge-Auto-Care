@@ -35,7 +35,7 @@ export default async function AdminReportsPage() {
         <div className="flex items-center justify-between">
           <h2 className="font-display text-xl text-[#F2F2F2]">Sales (Last 30 Days)</h2>
           <p className="text-sm text-[#888899]">
-            Total: <span className="text-[#E8A000] font-semibold">{formatLKR(totalRevenue)}</span>
+            Total: <span className="text-[#DC2626] font-semibold">{formatLKR(totalRevenue)}</span>
           </p>
         </div>
         {salesChartData.length > 0 ? (
@@ -74,7 +74,7 @@ export default async function AdminReportsPage() {
                       <div className="flex items-center gap-2">
                         <div className="flex-1 max-w-[80px] bg-[#2A2A30] rounded-full h-1.5">
                           <div
-                            className="h-1.5 rounded-full bg-[#E8A000]"
+                            className="h-1.5 rounded-full bg-[#DC2626]"
                             style={{ width: `${pct}%` }}
                           />
                         </div>

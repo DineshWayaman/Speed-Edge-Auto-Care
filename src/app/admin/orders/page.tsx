@@ -43,7 +43,7 @@ export default async function AdminOrdersPage({ searchParams }: Props) {
       <div className="flex flex-wrap gap-2">
         <Link
           href="/admin/orders"
-          className={`text-xs px-3 py-1.5 rounded-full border transition-colors ${!params.status ? "border-[#E8A000] bg-[#E8A000]/10 text-[#E8A000]" : "border-[#2A2A30] text-[#888899] hover:border-[#3A3A40]"}`}
+          className={`text-xs px-3 py-1.5 rounded-full border transition-colors ${!params.status ? "border-[#DC2626] bg-[#DC2626]/10 text-[#DC2626]" : "border-[#2A2A30] text-[#888899] hover:border-[#3A3A40]"}`}
         >
           All
         </Link>
@@ -51,7 +51,7 @@ export default async function AdminOrdersPage({ searchParams }: Props) {
           <Link
             key={s}
             href={`/admin/orders?status=${s}`}
-            className={`text-xs px-3 py-1.5 rounded-full border transition-colors ${params.status === s ? "border-[#E8A000] bg-[#E8A000]/10 text-[#E8A000]" : "border-[#2A2A30] text-[#888899] hover:border-[#3A3A40]"}`}
+            className={`text-xs px-3 py-1.5 rounded-full border transition-colors ${params.status === s ? "border-[#DC2626] bg-[#DC2626]/10 text-[#DC2626]" : "border-[#2A2A30] text-[#888899] hover:border-[#3A3A40]"}`}
           >
             {s}
           </Link>
@@ -71,7 +71,7 @@ export default async function AdminOrdersPage({ searchParams }: Props) {
             {orders.map((o) => (
               <tr key={o.id} className="hover:bg-[#111114] transition-colors">
                 <td className="px-4 py-3">
-                  <Link href={`/admin/orders/${o.orderNumber}`} className="text-[#E8A000] hover:underline font-mono text-xs">
+                  <Link href={`/admin/orders/${o.orderNumber}`} className="text-[#DC2626] hover:underline font-mono text-xs">
                     {o.orderNumber}
                   </Link>
                 </td>
@@ -81,7 +81,7 @@ export default async function AdminOrdersPage({ searchParams }: Props) {
                 </td>
                 <td className="px-4 py-3 text-[#888899] text-xs">{o.user.whatsapp}</td>
                 <td className="px-4 py-3 text-[#888899]">{o.items.reduce((s, i) => s + i.quantity, 0)}</td>
-                <td className="px-4 py-3 text-[#E8A000] font-semibold">{formatLKR(o.totalCents)}</td>
+                <td className="px-4 py-3 text-[#DC2626] font-semibold">{formatLKR(o.totalCents)}</td>
                 <td className="px-4 py-3"><OrderStatusBadge status={o.status} /></td>
                 <td className="px-4 py-3 text-[#888899] text-xs">{new Date(o.createdAt).toLocaleDateString("en-LK")}</td>
               </tr>

@@ -8,8 +8,8 @@ export const metadata: Metadata = {
 export default function LoginPage() {
   return (
     <>
-      <h1 className="font-display text-3xl text-[#F2F2F2] mb-1">Welcome back</h1>
-      <p className="text-[#888899] text-sm mb-8">Sign in to your account</p>
+      <h1 className="font-display text-3xl text-gray-900 mb-1">Welcome back</h1>
+      <p className="text-gray-500 text-sm mb-8">Sign in to your account</p>
       <LoginForm />
     </>
   );

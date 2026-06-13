@@ -51,7 +51,7 @@ export function CustomerActionsClient({ customerId, isActive, role }: Props) {
         <button
           onClick={() => toggle({ role: "ADMIN" })}
           disabled={loading}
-          className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg font-medium bg-[#E8A000]/10 text-[#E8A000] hover:bg-[#E8A000]/20 transition-colors disabled:opacity-60"
+          className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg font-medium bg-[#DC2626]/10 text-[#DC2626] hover:bg-[#DC2626]/20 transition-colors disabled:opacity-60"
         >
           {loading && <Loader2 size={12} className="animate-spin" />}
           Promote to Admin

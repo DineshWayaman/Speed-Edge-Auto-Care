@@ -53,7 +53,7 @@ export function AdminOrderDetail({ order, adminId }: { order: OrderWithDetails; 
     <div className="space-y-6">
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div>
-          <Link href="/admin/orders" className="text-sm text-[#888899] hover:text-[#E8A000]">← Orders</Link>
+          <Link href="/admin/orders" className="text-sm text-[#888899] hover:text-[#DC2626]">← Orders</Link>
           <h1 className="font-display text-3xl text-[#F2F2F2] mt-1">{order.orderNumber}</h1>
           <p className="text-[#888899] text-sm">{new Date(order.createdAt).toLocaleString("en-LK")}</p>
         </div>
@@ -72,10 +72,10 @@ export function AdminOrderDetail({ order, adminId }: { order: OrderWithDetails; 
                     {item.productImage && <Image src={item.productImage} alt={item.productName} fill className="object-cover" />}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <Link href={`/admin/products/${item.productId}`} className="text-sm text-[#F2F2F2] hover:text-[#E8A000] line-clamp-1">{item.productName}</Link>
+                    <Link href={`/admin/products/${item.productId}`} className="text-sm text-[#F2F2F2] hover:text-[#DC2626] line-clamp-1">{item.productName}</Link>
                     <p className="text-xs text-[#888899]">SKU: {item.productSku} · ×{item.quantity}</p>
                   </div>
-                  <p className="text-sm font-semibold text-[#E8A000] shrink-0">{formatLKR(item.totalCents)}</p>
+                  <p className="text-sm font-semibold text-[#DC2626] shrink-0">{formatLKR(item.totalCents)}</p>
                 </div>
               ))}
             </div>
@@ -84,7 +84,7 @@ export function AdminOrderDetail({ order, adminId }: { order: OrderWithDetails; 
               <div className="flex justify-between text-[#888899]"><span>Shipping</span><span>{formatLKR(order.shippingCents)}</span></div>
               {order.discountCents > 0 && <div className="flex justify-between text-green-400"><span>Discount</span><span>-{formatLKR(order.discountCents)}</span></div>}
               <div className="flex justify-between font-semibold text-base pt-1 border-t border-[#1C1C21]">
-                <span className="text-[#F2F2F2]">Total</span><span className="text-[#E8A000]">{formatLKR(order.totalCents)}</span>
+                <span className="text-[#F2F2F2]">Total</span><span className="text-[#DC2626]">{formatLKR(order.totalCents)}</span>
               </div>
             </div>
           </div>
@@ -96,7 +96,7 @@ export function AdminOrderDetail({ order, adminId }: { order: OrderWithDetails; 
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value)}
-                className="w-full rounded-lg px-3 py-2 text-sm text-[#F2F2F2] bg-[#1C1C21] border border-[#2A2A30] outline-none focus:ring-1 focus:ring-[#E8A000]"
+                className="w-full rounded-lg px-3 py-2 text-sm text-[#F2F2F2] bg-[#1C1C21] border border-[#2A2A30] outline-none focus:ring-1 focus:ring-[#DC2626]"
               >
                 {STATUS_OPTIONS.map((s) => <option key={s} value={s}>{s}</option>)}
               </select>
@@ -104,19 +104,19 @@ export function AdminOrderDetail({ order, adminId }: { order: OrderWithDetails; 
                 value={tracking}
                 onChange={(e) => setTracking(e.target.value)}
                 placeholder="Tracking number (optional)"
-                className="w-full rounded-lg px-3 py-2 text-sm text-[#F2F2F2] bg-[#1C1C21] border border-[#2A2A30] placeholder:text-[#55555F] outline-none focus:ring-1 focus:ring-[#E8A000]"
+                className="w-full rounded-lg px-3 py-2 text-sm text-[#F2F2F2] bg-[#1C1C21] border border-[#2A2A30] placeholder:text-[#55555F] outline-none focus:ring-1 focus:ring-[#DC2626]"
               />
               <textarea
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 placeholder="Add a note (optional)"
                 rows={2}
-                className="w-full rounded-lg px-3 py-2 text-sm text-[#F2F2F2] bg-[#1C1C21] border border-[#2A2A30] placeholder:text-[#55555F] outline-none focus:ring-1 focus:ring-[#E8A000]"
+                className="w-full rounded-lg px-3 py-2 text-sm text-[#F2F2F2] bg-[#1C1C21] border border-[#2A2A30] placeholder:text-[#55555F] outline-none focus:ring-1 focus:ring-[#DC2626]"
               />
               <button
                 onClick={handleStatusUpdate}
                 disabled={isUpdating || status === order.status}
-                className="flex items-center gap-2 bg-[#E8A000] hover:bg-[#C07800] text-black font-semibold px-4 py-2 rounded-lg transition-colors disabled:opacity-60"
+                className="flex items-center gap-2 bg-[#DC2626] hover:bg-[#B91C1C] text-white font-semibold px-4 py-2 rounded-lg transition-colors disabled:opacity-60"
               >
                 {isUpdating && <Loader2 size={14} className="animate-spin" />}
                 Update Status
@@ -130,7 +130,7 @@ export function AdminOrderDetail({ order, adminId }: { order: OrderWithDetails; 
             <div className="space-y-3">
               {order.statusHistory.slice().reverse().map((h) => (
                 <div key={h.id} className="flex gap-3">
-                  <div className="w-2 h-2 rounded-full bg-[#E8A000] mt-1.5 shrink-0" />
+                  <div className="w-2 h-2 rounded-full bg-[#DC2626] mt-1.5 shrink-0" />
                   <div>
                     <p className="text-sm text-[#F2F2F2]">{h.status}</p>
                     {h.note && <p className="text-xs text-[#888899]">{h.note}</p>}

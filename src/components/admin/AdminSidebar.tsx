@@ -34,7 +34,7 @@ export function AdminSidebar() {
       style={{ background: "#0E0E10" }}>
       <div className="px-5 py-5 border-b border-[#1C1C21]">
         <p className="font-display text-lg text-[#F2F2F2] leading-tight">Speed Edge</p>
-        <p className="text-xs text-[#E8A000]">Admin Panel</p>
+        <p className="text-xs text-[#DC2626]">Admin Panel</p>
       </div>
 
       <nav className="flex-1 px-3 py-4 space-y-0.5">
@@ -46,7 +46,7 @@ export function AdminSidebar() {
               href={href}
               className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-colors ${
                 active
-                  ? "bg-[#E8A000]/10 text-[#E8A000] font-medium"
+                  ? "bg-[#DC2626]/10 text-[#DC2626] font-medium"
                   : "text-[#888899] hover:text-[#F2F2F2] hover:bg-[#1C1C21]"
               }`}
             >

@@ -15,7 +15,7 @@ export default async function AccountAddressesPage() {
 
   return (
     <div className="space-y-4">
-      <h2 className="font-display text-xl text-[#F2F2F2]">Saved Addresses</h2>
+      <h2 className="font-display text-xl text-gray-900">Saved Addresses</h2>
       <AddressesClient addresses={addresses} />
     </div>
   );

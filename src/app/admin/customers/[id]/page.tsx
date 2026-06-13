@@ -64,7 +64,7 @@ export default async function AdminCustomerDetailPage({ params }: Props) {
   return (
     <div className="space-y-6">
       <div>
-        <Link href="/admin/customers" className="text-xs text-[#888899] hover:text-[#E8A000]">← Customers</Link>
+        <Link href="/admin/customers" className="text-xs text-[#888899] hover:text-[#DC2626]">← Customers</Link>
         <h1 className="font-display text-3xl text-[#F2F2F2] mt-1">{customer.name}</h1>
       </div>
 
@@ -122,7 +122,7 @@ export default async function AdminCustomerDetailPage({ params }: Props) {
               <div key={addr.id} className="text-sm text-[#888899] border border-[#2A2A30] rounded-lg p-3">
                 <p className="text-[#F2F2F2] font-medium">
                   {addr.label ?? "Address"}
-                  {addr.isDefault && <span className="ml-2 text-xs text-[#E8A000]">Default</span>}
+                  {addr.isDefault && <span className="ml-2 text-xs text-[#DC2626]">Default</span>}
                 </p>
                 <p>{addr.recipientName}</p>
                 <p>{addr.line1}{addr.line2 && `, ${addr.line2}`}</p>
@@ -150,7 +150,7 @@ export default async function AdminCustomerDetailPage({ params }: Props) {
               {customer.orders.map((o) => (
                 <tr key={o.orderNumber} className="hover:bg-[#0E0E10] transition-colors">
                   <td className="px-4 py-3">
-                    <Link href={`/admin/orders/${o.orderNumber}`} className="text-[#E8A000] hover:underline font-mono text-xs">
+                    <Link href={`/admin/orders/${o.orderNumber}`} className="text-[#DC2626] hover:underline font-mono text-xs">
                       {o.orderNumber}
                     </Link>
                   </td>

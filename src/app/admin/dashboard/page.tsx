@@ -18,7 +18,7 @@ export default async function AdminDashboardPage() {
         <div className="flex items-center gap-3">
           <Link
             href="/admin/products/new"
-            className="flex items-center gap-1.5 text-sm bg-[#E8A000] hover:bg-[#C07800] text-black font-semibold px-4 py-2 rounded-lg transition-colors"
+            className="flex items-center gap-1.5 text-sm bg-[#DC2626] hover:bg-[#B91C1C] text-white font-semibold px-4 py-2 rounded-lg transition-colors"
           >
             <Plus size={14} /> Add Product
           </Link>
@@ -55,7 +55,7 @@ export default async function AdminDashboardPage() {
       <div>
         <div className="flex items-center justify-between mb-4">
           <h2 className="font-display text-xl text-[#F2F2F2]">Recent Orders</h2>
-          <Link href="/admin/orders" className="text-sm text-[#E8A000] hover:underline">
+          <Link href="/admin/orders" className="text-sm text-[#DC2626] hover:underline">
             View all
           </Link>
         </div>
@@ -74,7 +74,7 @@ export default async function AdminDashboardPage() {
               {stats.recentOrders.map((order) => (
                 <tr key={order.id} className="hover:bg-[#111114] transition-colors">
                   <td className="px-4 py-3">
-                    <Link href={`/admin/orders/${order.orderNumber}`} className="text-[#E8A000] hover:underline font-mono text-xs">
+                    <Link href={`/admin/orders/${order.orderNumber}`} className="text-[#DC2626] hover:underline font-mono text-xs">
                       {order.orderNumber}
                     </Link>
                   </td>

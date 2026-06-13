@@ -7,7 +7,7 @@ export default function AdminError({ error, reset }: { error: Error; reset: () =
       <p className="text-sm text-[#888899]">{error.message || "An unexpected error occurred."}</p>
       <button
         onClick={reset}
-        className="text-sm bg-[#E8A000] hover:bg-[#C07800] text-black font-semibold px-5 py-2.5 rounded-lg transition-colors"
+        className="text-sm bg-[#DC2626] hover:bg-[#B91C1C] text-white font-semibold px-5 py-2.5 rounded-lg transition-colors"
       >
         Try again
       </button>

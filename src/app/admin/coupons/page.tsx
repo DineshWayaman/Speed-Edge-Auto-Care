@@ -15,7 +15,7 @@ export default async function AdminCouponsPage() {
         <h1 className="font-display text-3xl text-[#F2F2F2]">Coupons</h1>
         <Link
           href="/admin/coupons/new"
-          className="flex items-center gap-1.5 text-sm bg-[#E8A000] hover:bg-[#C07800] text-black font-semibold px-4 py-2 rounded-lg transition-colors"
+          className="flex items-center gap-1.5 text-sm bg-[#DC2626] hover:bg-[#B91C1C] text-white font-semibold px-4 py-2 rounded-lg transition-colors"
         >
           <Plus size={14} /> Add Coupon
         </Link>
@@ -33,7 +33,7 @@ export default async function AdminCouponsPage() {
           <tbody className="divide-y divide-[#1C1C21]">
             {coupons.map((c) => (
               <tr key={c.id} className="hover:bg-[#111114] transition-colors">
-                <td className="px-4 py-3 text-[#E8A000] font-mono font-semibold">{c.code}</td>
+                <td className="px-4 py-3 text-[#DC2626] font-mono font-semibold">{c.code}</td>
                 <td className="px-4 py-3 text-[#888899] capitalize">{c.type}</td>
                 <td className="px-4 py-3 text-[#F2F2F2]">{c.type === "percent" ? `${c.value}%` : formatLKR(c.value)}</td>
                 <td className="px-4 py-3 text-[#888899]">{c.usageCount}{c.maxUsage ? `/${c.maxUsage}` : ""}</td>
@@ -46,7 +46,7 @@ export default async function AdminCouponsPage() {
               </tr>
             ))}
             {coupons.length === 0 && (
-              <tr><td colSpan={6} className="px-4 py-8 text-center text-[#888899]">No coupons yet. <Link href="/admin/coupons/new" className="text-[#E8A000] hover:underline">Add one</Link></td></tr>
+              <tr><td colSpan={6} className="px-4 py-8 text-center text-[#888899]">No coupons yet. <Link href="/admin/coupons/new" className="text-[#DC2626] hover:underline">Add one</Link></td></tr>
             )}
           </tbody>
         </table>

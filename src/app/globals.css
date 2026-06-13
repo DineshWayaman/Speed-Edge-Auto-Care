@@ -396,13 +396,13 @@ body {
 }
 
 .hero-swiper .swiper-pagination-bullet {
-  background: rgba(255,255,255,0.35) !important;
+  background: rgba(0,0,0,0.18) !important;
   width: 7px !important;
   height: 7px !important;
 }
 
 .hero-swiper .swiper-pagination-bullet-active {
-  background: #ffffff !important;
+  background: #DC2626 !important;
   width: 22px !important;
   border-radius: 4px !important;
 }

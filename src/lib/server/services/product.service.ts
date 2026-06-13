@@ -20,6 +20,26 @@ const PUBLIC_PRODUCT_SELECT = {
   category: { select: { name: true, slug: true } },
 };
 
+async function getCategoryAndDescendantSlugs(slug: string): Promise<string[]> {
+  const cat = await db.category.findUnique({
+    where: { slug },
+    select: {
+      slug: true,
+      children: {
+        select: {
+          slug: true,
+          children: { select: { slug: true } },
+        },
+      },
+    },
+  });
+  if (!cat) return [slug];
+  return [
+    cat.slug,
+    ...cat.children.flatMap((c) => [c.slug, ...c.children.map((g) => g.slug)]),
+  ];
+}
+
 export async function listProducts(opts: {
   categorySlug?: string;
   status?: ProductStatus;
@@ -31,9 +51,13 @@ export async function listProducts(opts: {
   const { categorySlug, status = "ACTIVE", search, page = 1, limit = 24, featured } = opts;
   const skip = (page - 1) * limit;
 
+  const categorySlugs = categorySlug
+    ? await getCategoryAndDescendantSlugs(categorySlug)
+    : null;
+
   const where = {
     status,
-    ...(categorySlug && { category: { slug: categorySlug } }),
+    ...(categorySlugs && { category: { slug: { in: categorySlugs } } }),
     ...(featured !== undefined && { isFeatured: featured }),
     ...(search && {
       OR: [

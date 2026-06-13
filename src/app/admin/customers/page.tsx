@@ -59,7 +59,7 @@ export default async function AdminCustomersPage({ searchParams }: Props) {
             {customers.map((c) => (
               <tr key={c.id} className="hover:bg-[#111114] transition-colors">
                 <td className="px-4 py-3">
-                  <Link href={`/admin/customers/${c.id}`} className="text-[#F2F2F2] hover:text-[#E8A000]">{c.name}</Link>
+                  <Link href={`/admin/customers/${c.id}`} className="text-[#F2F2F2] hover:text-[#DC2626]">{c.name}</Link>
                 </td>
                 <td className="px-4 py-3 text-[#888899] text-xs">{c.email}</td>
                 <td className="px-4 py-3 text-[#888899] text-xs">{c.whatsapp}</td>

@@ -42,7 +42,7 @@ export default async function AdminProductsPage({ searchParams }: Props) {
         <h1 className="font-display text-3xl text-[#F2F2F2]">Products ({total})</h1>
         <Link
           href="/admin/products/new"
-          className="flex items-center gap-1.5 text-sm bg-[#E8A000] hover:bg-[#C07800] text-black font-semibold px-4 py-2 rounded-lg transition-colors"
+          className="flex items-center gap-1.5 text-sm bg-[#DC2626] hover:bg-[#B91C1C] text-white font-semibold px-4 py-2 rounded-lg transition-colors"
         >
           <Plus size={14} /> Add Product
         </Link>
@@ -69,7 +69,7 @@ export default async function AdminProductsPage({ searchParams }: Props) {
                 </td>
                 <td className="px-4 py-3 text-[#888899] font-mono text-xs">{p.sku}</td>
                 <td className="px-4 py-3 text-[#888899]">{p.category.name}</td>
-                <td className="px-4 py-3 text-right text-[#E8A000]">{formatLKR(p.priceInCents)}</td>
+                <td className="px-4 py-3 text-right text-[#DC2626]">{formatLKR(p.priceInCents)}</td>
                 <td className="px-4 py-3 text-right">
                   <span className={p.stock <= p.lowStockAlert ? "text-yellow-400 font-semibold" : "text-[#888899]"}>
                     {p.stock}
@@ -85,7 +85,7 @@ export default async function AdminProductsPage({ searchParams }: Props) {
                   </span>
                 </td>
                 <td className="px-4 py-3 text-right">
-                  <Link href={`/admin/products/${p.id}`} className="text-xs text-[#E8A000] hover:underline">
+                  <Link href={`/admin/products/${p.id}`} className="text-xs text-[#DC2626] hover:underline">
                     Edit
                   </Link>
                 </td>
@@ -95,7 +95,7 @@ export default async function AdminProductsPage({ searchParams }: Props) {
               <tr>
                 <td colSpan={7} className="px-4 py-8 text-center text-[#888899]">
                   No products yet.{" "}
-                  <Link href="/admin/products/new" className="text-[#E8A000] hover:underline">Add one</Link>
+                  <Link href="/admin/products/new" className="text-[#DC2626] hover:underline">Add one</Link>
                 </td>
               </tr>
             )}

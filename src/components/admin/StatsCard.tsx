@@ -12,16 +12,16 @@ export function StatsCard({ title, value, icon: Icon, trend, accent }: StatsCard
   return (
     <div className={`rounded-xl border p-5 ${
       accent
-        ? "border-[#E8A000]/20 bg-[#E8A000]/5"
+        ? "border-[#DC2626]/20 bg-[#DC2626]/5"
         : "border-[#1C1C21] bg-[#111114]"
     }`}>
       <div className="flex items-start justify-between mb-3">
         <p className="text-sm text-[#888899]">{title}</p>
-        <div className={`p-2 rounded-lg ${accent ? "bg-[#E8A000]/10" : "bg-[#1C1C21]"}`}>
-          <Icon size={16} className={accent ? "text-[#E8A000]" : "text-[#888899]"} />
+        <div className={`p-2 rounded-lg ${accent ? "bg-[#DC2626]/10" : "bg-[#1C1C21]"}`}>
+          <Icon size={16} className={accent ? "text-[#DC2626]" : "text-[#888899]"} />
         </div>
       </div>
-      <p className={`text-2xl font-bold ${accent ? "text-[#E8A000]" : "text-[#F2F2F2]"}`}>
+      <p className={`text-2xl font-bold ${accent ? "text-[#DC2626]" : "text-[#F2F2F2]"}`}>
         {value}
       </p>
       {trend && (

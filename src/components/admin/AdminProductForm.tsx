@@ -97,7 +97,7 @@ export function AdminProductForm({ product, categories }: AdminProductFormProps)
     }
   };
 
-  const ic = "w-full rounded-lg px-3 py-2 text-sm text-[#F2F2F2] bg-[#1C1C21] border border-[#2A2A30] placeholder:text-[#55555F] outline-none focus:ring-1 focus:ring-[#E8A000] focus:border-[#E8A000]";
+  const ic = "w-full rounded-lg px-3 py-2 text-sm text-[#F2F2F2] bg-[#1C1C21] border border-[#2A2A30] placeholder:text-[#55555F] outline-none focus:ring-1 focus:ring-[#DC2626] focus:border-[#DC2626]";
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 max-w-3xl">
@@ -187,15 +187,15 @@ export function AdminProductForm({ product, categories }: AdminProductFormProps)
         </div>
         <div className="flex gap-6">
           <label className="flex items-center gap-2 text-sm text-[#888899] cursor-pointer">
-            <input {...register("trackInventory")} type="checkbox" className="accent-[#E8A000]" />
+            <input {...register("trackInventory")} type="checkbox" className="accent-[#DC2626]" />
             Track inventory
           </label>
           <label className="flex items-center gap-2 text-sm text-[#888899] cursor-pointer">
-            <input {...register("isFeatured")} type="checkbox" className="accent-[#E8A000]" />
+            <input {...register("isFeatured")} type="checkbox" className="accent-[#DC2626]" />
             Featured
           </label>
           <label className="flex items-center gap-2 text-sm text-[#888899] cursor-pointer">
-            <input {...register("isNew")} type="checkbox" className="accent-[#E8A000]" />
+            <input {...register("isNew")} type="checkbox" className="accent-[#DC2626]" />
             New arrival
           </label>
         </div>
@@ -225,7 +225,7 @@ export function AdminProductForm({ product, categories }: AdminProductFormProps)
               </button>
             </div>
           ))}
-          <label className={`w-20 h-20 rounded-lg border-2 border-dashed border-[#2A2A30] flex items-center justify-center cursor-pointer hover:border-[#E8A000] transition-colors ${uploadingImage ? "opacity-50 cursor-not-allowed" : ""}`}>
+          <label className={`w-20 h-20 rounded-lg border-2 border-dashed border-[#2A2A30] flex items-center justify-center cursor-pointer hover:border-[#DC2626] transition-colors ${uploadingImage ? "opacity-50 cursor-not-allowed" : ""}`}>
             {uploadingImage ? <Loader2 size={20} className="text-[#888899] animate-spin" /> : <Upload size={20} className="text-[#888899]" />}
             <input type="file" accept="image/*" onChange={handleImageUpload} disabled={uploadingImage} className="hidden" />
           </label>
@@ -249,7 +249,7 @@ export function AdminProductForm({ product, categories }: AdminProductFormProps)
         <button
           type="submit"
           disabled={isLoading}
-          className="flex items-center gap-2 bg-[#E8A000] hover:bg-[#C07800] text-black font-semibold px-6 py-2.5 rounded-lg transition-colors disabled:opacity-60"
+          className="flex items-center gap-2 bg-[#DC2626] hover:bg-[#B91C1C] text-white font-semibold px-6 py-2.5 rounded-lg transition-colors disabled:opacity-60"
         >
           {isLoading && <Loader2 size={16} className="animate-spin" />}
           {isEdit ? "Save Changes" : "Create Product"}

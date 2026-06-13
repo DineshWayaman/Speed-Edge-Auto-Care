@@ -16,9 +16,20 @@ const categorySchema = z.object({
 
 export async function GET() {
   const categories = await db.category.findMany({
-    where: { isActive: true },
+    where: { isActive: true, parentId: null },
     orderBy: { sortOrder: "asc" },
-    include: { children: { where: { isActive: true }, orderBy: { sortOrder: "asc" } } },
+    include: {
+      children: {
+        where: { isActive: true },
+        orderBy: { sortOrder: "asc" },
+        include: {
+          children: {
+            where: { isActive: true },
+            orderBy: { sortOrder: "asc" },
+          },
+        },
+      },
+    },
   });
   return NextResponse.json(categories);
 }

@@ -11,8 +11,30 @@ import TestimonialsSection from "@/components/sections/TestimonialsSection";
 import ContactSection from "@/components/sections/ContactSection";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
 import SchemaMarkup from "@/components/SchemaMarkup";
+import { listProducts } from "@/lib/server/services/product.service";
 
-export default function Home() {
+// Category tabs shown on homepage — slug must match the seeded categories
+const POPULAR_TABS = [
+  { label: "Lubricants",    slug: "lubricants" },
+  { label: "Oil Filters",   slug: "oil-filters" },
+  { label: "Spare Parts",   slug: "spare-parts" },
+  { label: "Accessories",   slug: "accessories" },
+  { label: "Cabin Filters", slug: "cabin-filters" },
+];
+
+export default async function Home() {
+  // Fetch new arrivals and popular-in-category data server-side
+  const [newArrivalsData, ...popularData] = await Promise.all([
+    listProducts({ page: 1, limit: 12 }),
+    ...POPULAR_TABS.map((tab) => listProducts({ categorySlug: tab.slug, limit: 6 })),
+  ]);
+
+  const popularCategories = POPULAR_TABS.map((tab, i) => ({
+    label: tab.label,
+    slug: tab.slug,
+    products: popularData[i].products,
+  }));
+
   return (
     <>
       <SchemaMarkup />
@@ -22,11 +44,11 @@ export default function Home() {
         {/* Hero + category quick links */}
         <HeroCarousel />
 
-        {/* PRODUCTS FIRST — New Arrivals grid (12 sample products, 6-col desktop) */}
-        <NewArrivalsSection />
+        {/* New Arrivals — 12 products, 6-col desktop */}
+        <NewArrivalsSection products={newArrivalsData.products} />
 
         {/* Popular in Category — tabbed product grid */}
-        <PopularInCategorySection />
+        <PopularInCategorySection initialData={popularCategories} />
 
         {/* Services — compact icon grid + booking banner */}
         <FeaturedServicesSection />

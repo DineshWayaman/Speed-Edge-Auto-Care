@@ -27,8 +27,8 @@ export function ProductGrid({ products, total, pages, currentPage }: ProductGrid
   if (products.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center">
-        <p className="text-[#888899] mb-2">No products found</p>
-        <Link href="/shop" className="text-[#E8A000] hover:underline text-sm">
+        <p className="text-gray-500 mb-2">No products found</p>
+        <Link href="/shop" className="text-[#DC2626] hover:underline text-sm">
           Clear filters
         </Link>
       </div>
@@ -37,7 +37,7 @@ export function ProductGrid({ products, total, pages, currentPage }: ProductGrid
 
   return (
     <div>
-      <p className="text-sm text-[#888899] mb-4">{total} products</p>
+      <p className="text-sm text-gray-400 mb-4">{total} product{total !== 1 ? "s" : ""}</p>
 
       <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
         {products.map((p) => (
@@ -82,8 +82,8 @@ function PaginationLink({
       href={`?page=${page}`}
       className={`w-9 h-9 flex items-center justify-center rounded-lg text-sm transition-colors ${
         active
-          ? "bg-[#E8A000] text-black font-semibold"
-          : "text-[#888899] hover:text-[#F2F2F2] hover:bg-[#1C1C21]"
+          ? "bg-[#DC2626] text-white font-semibold"
+          : "text-gray-500 hover:text-gray-900 hover:bg-gray-100"
       }`}
     >
       {children}

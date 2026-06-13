@@ -24,7 +24,7 @@ function CustomTooltip({ active, payload, label }: { active?: boolean; payload?:
   return (
     <div className="bg-[#1C1C21] border border-[#2A2A30] rounded-lg px-3 py-2 text-sm">
       <p className="text-[#888899] text-xs">{label}</p>
-      <p className="text-[#E8A000] font-semibold">
+      <p className="text-[#DC2626] font-semibold">
         Rs. {payload[0].value.toLocaleString("en-LK", { minimumFractionDigits: 2 })}
       </p>
     </div>
@@ -38,8 +38,8 @@ export function SalesChart({ data }: Props) {
         <AreaChart data={data} margin={{ top: 5, right: 10, left: 10, bottom: 5 }}>
           <defs>
             <linearGradient id="revenueGradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#E8A000" stopOpacity={0.3} />
-              <stop offset="95%" stopColor="#E8A000" stopOpacity={0} />
+              <stop offset="5%" stopColor="#DC2626" stopOpacity={0.3} />
+              <stop offset="95%" stopColor="#DC2626" stopOpacity={0} />
             </linearGradient>
           </defs>
           <CartesianGrid strokeDasharray="3 3" stroke="#1C1C21" />
@@ -61,11 +61,11 @@ export function SalesChart({ data }: Props) {
           <Area
             type="monotone"
             dataKey="revenue"
-            stroke="#E8A000"
+            stroke="#DC2626"
             strokeWidth={2}
             fill="url(#revenueGradient)"
             dot={false}
-            activeDot={{ r: 4, fill: "#E8A000", strokeWidth: 0 }}
+            activeDot={{ r: 4, fill: "#DC2626", strokeWidth: 0 }}
           />
         </AreaChart>
       </ResponsiveContainer>
