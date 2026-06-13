@@ -3,6 +3,7 @@ import { auth } from "@/auth";
 import { db } from "@/lib/server/db";
 import { createOrder } from "@/lib/server/services/order.service";
 import { sendOrderConfirmation } from "@/lib/server/services/email.service";
+import { buildPayhereParams, PAYHERE_CHECKOUT_URL } from "@/lib/server/services/payhere.service";
 import { checkoutSchema } from "@/lib/validations/order";
 
 export async function POST(req: NextRequest) {
@@ -20,7 +21,52 @@ export async function POST(req: NextRequest) {
 
     const order = await createOrder(session.user.id, parsed.data);
 
-    // Send confirmation email — fire and forget, don't block response
+    // For PayHere: return payment params for frontend to POST to PayHere
+    if (parsed.data.paymentMethod === "payhere") {
+      const [user, address, orderItems] = await Promise.all([
+        db.user.findUnique({
+          where: { id: session.user.id },
+          select: { name: true, email: true, phone: true },
+        }),
+        order.shippingAddressId
+          ? db.address.findUnique({ where: { id: order.shippingAddressId } })
+          : null,
+        db.orderItem.findMany({
+          where: { orderId: order.id },
+          select: { productName: true, quantity: true },
+        }),
+      ]);
+
+      const itemsStr = orderItems
+        .map((i) => (i.quantity > 1 ? `${i.productName} ×${i.quantity}` : i.productName))
+        .join(", ")
+        .slice(0, 200);
+
+      const nameParts = (user?.name ?? "").split(" ");
+      const firstName = nameParts[0] ?? "";
+      const lastName = nameParts.slice(1).join(" ");
+      const baseUrl = process.env.NEXTAUTH_URL ?? "https://www.speededgeautocare.lk";
+
+      const payhereParams = buildPayhereParams({
+        orderNumber: order.orderNumber,
+        totalCents: order.totalCents,
+        items: itemsStr || `Order ${order.orderNumber}`,
+        firstName,
+        lastName,
+        email: user?.email ?? "",
+        phone: user?.phone ?? "",
+        address: address?.line1 ?? "",
+        city: address?.city ?? "Colombo",
+        baseUrl,
+      });
+
+      return NextResponse.json(
+        { orderNumber: order.orderNumber, payhere: { url: PAYHERE_CHECKOUT_URL, params: payhereParams } },
+        { status: 201 }
+      );
+    }
+
+    // COD / bank_transfer — send confirmation email and return order number
     if (process.env.RESEND_API_KEY) {
       const fullOrder = await db.order.findUnique({
         where: { id: order.id },

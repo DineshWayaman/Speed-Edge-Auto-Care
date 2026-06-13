@@ -6,26 +6,30 @@
    ================================================================ */
 @theme {
   /* Backgrounds */
-  --color-base:             #060608;
-  --color-surface:          #0E0E10;
-  --color-card:             #111114;
-  --color-elevated:         #1C1C21;
-  --color-light:            #F4F3EE;
-  --color-light-alt:        #ECEAE4;
-  /* Brand gold */
-  --color-gold:             #E8A000;
-  --color-gold-dark:        #C07800;
-  --color-gold-light:       #FFD166;
-  /* Dark text (used on light-bg sections) */
-  --color-text-dark:        #0A0A0C;
-  --color-text-dark-sec:    #3D3D44;
-  --color-text-dark-muted:  #7A7A84;
-  /* Light text */
-  --color-primary:          #F2F2F2;
-  --color-secondary:        #888899;
-  --color-muted:            #55555F;
+  --color-base:             #FFFFFF;
+  --color-surface:          #F5F5F5;
+  --color-card:             #FFFFFF;
+  --color-elevated:         #F0F0F0;
+  --color-light:            #F8F8F8;
+  --color-light-alt:        #EFEFEF;
+  /* Brand red */
+  --color-brand:            #DC2626;
+  --color-brand-dark:       #B91C1C;
+  --color-gold:             #DC2626;
+  --color-gold-dark:        #B91C1C;
+  --color-gold-light:       #EF4444;
+  /* Dark nav/footer */
+  --color-nav-dark:         #111827;
+  /* Dark text */
+  --color-text-dark:        #1A1A1A;
+  --color-text-dark-sec:    #333333;
+  --color-text-dark-muted:  #777777;
+  /* Text tokens */
+  --color-primary:          #1A1A1A;
+  --color-secondary:        #555555;
+  --color-muted:            #888888;
   /* Borders */
-  --color-border-light:     #E2E0DA;
+  --color-border-light:     #E5E7EB;
   /* Misc */
   --color-whatsapp:         #25D366;
   --color-green:            #22C55E;
@@ -36,11 +40,11 @@
   --font-condensed:  var(--font-condensed);
 
   /* Shadows */
-  --shadow-gold-sm:  0 0 22px rgba(232,160,0,0.22);
-  --shadow-gold-md:  0 0 44px rgba(232,160,0,0.32);
-  --shadow-gold-lg:  0 8px 44px rgba(232,160,0,0.42);
-  --shadow-card-md:  0 6px 32px rgba(0,0,0,0.55);
-  --shadow-card-lg:  0 12px 60px rgba(0,0,0,0.7);
+  --shadow-gold-sm:  0 0 22px rgba(220,38,38,0.18);
+  --shadow-gold-md:  0 0 44px rgba(220,38,38,0.25);
+  --shadow-gold-lg:  0 8px 44px rgba(220,38,38,0.30);
+  --shadow-card-md:  0 4px 24px rgba(0,0,0,0.08);
+  --shadow-card-lg:  0 8px 40px rgba(0,0,0,0.12);
 
   /* Animations */
   --animate-fade-up:    fade-up 0.6s ease-out forwards;
@@ -51,55 +55,55 @@
     to   { opacity: 1; transform: translateY(0); }
   }
   @keyframes pulse-gold {
-    0%,100% { box-shadow: 0 0 0 0 rgba(232,160,0,0); }
-    50%      { box-shadow: 0 0 0 8px rgba(232,160,0,0.15); }
+    0%,100% { box-shadow: 0 0 0 0 rgba(220,38,38,0); }
+    50%      { box-shadow: 0 0 0 8px rgba(220,38,38,0.15); }
   }
 }
 
 /* ================================================================
-   SPEED EDGE AUTOCARE — PREMIUM DESIGN SYSTEM v2
+   SPEED EDGE AUTOCARE — DESIGN SYSTEM v3 (Light / Red)
    ================================================================ */
 
 :root {
   /* --- Backgrounds --- */
-  --bg-base:        #060608;
-  --bg-surface:     #0E0E10;
-  --bg-card:        #111114;
-  --bg-card-hover:  #17171B;
-  --bg-elevated:    #1C1C21;
-  --bg-light:       #F4F3EE;
-  --bg-light-alt:   #ECEAE4;
+  --bg-base:        #FFFFFF;
+  --bg-surface:     #F5F5F5;
+  --bg-card:        #FFFFFF;
+  --bg-card-hover:  #F8F8F8;
+  --bg-elevated:    #F0F0F0;
+  --bg-light:       #F8F8F8;
+  --bg-light-alt:   #EFEFEF;
 
-  /* --- Brand --- */
-  --gold:           #E8A000;
-  --gold-dark:      #C07800;
-  --gold-light:     #FFD166;
-  --gold-xs:        rgba(232, 160, 0, 0.08);
-  --gold-sm:        rgba(232, 160, 0, 0.18);
-  --gold-md:        rgba(232, 160, 0, 0.28);
-  --gold-lg:        rgba(232, 160, 0, 0.45);
+  /* --- Brand red --- */
+  --gold:           #DC2626;
+  --gold-dark:      #B91C1C;
+  --gold-light:     #EF4444;
+  --gold-xs:        rgba(220, 38, 38, 0.06);
+  --gold-sm:        rgba(220, 38, 38, 0.12);
+  --gold-md:        rgba(220, 38, 38, 0.20);
+  --gold-lg:        rgba(220, 38, 38, 0.35);
 
   /* --- Text --- */
-  --text-white:      #F2F2F2;
-  --text-secondary:  #888899;
-  --text-muted:      #55555F;
-  --text-dark:       #0A0A0C;
-  --text-dark-sec:   #3D3D44;
-  --text-dark-muted: #7A7A84;
+  --text-white:      #1A1A1A;
+  --text-secondary:  #555555;
+  --text-muted:      #888888;
+  --text-dark:       #1A1A1A;
+  --text-dark-sec:   #333333;
+  --text-dark-muted: #777777;
 
   /* --- Borders --- */
-  --border:          rgba(255,255,255,0.07);
-  --border-med:      rgba(255,255,255,0.13);
-  --border-gold:     rgba(232, 160, 0, 0.35);
-  --border-light:    #E2E0DA;
+  --border:          rgba(0,0,0,0.08);
+  --border-med:      rgba(0,0,0,0.14);
+  --border-gold:     rgba(220, 38, 38, 0.30);
+  --border-light:    #E5E7EB;
 
   /* --- Shadows --- */
-  --shadow-sm:       0 2px 12px rgba(0,0,0,0.45);
-  --shadow-md:       0 6px 32px rgba(0,0,0,0.55);
-  --shadow-lg:       0 12px 60px rgba(0,0,0,0.7);
-  --shadow-gold-sm:  0 0 22px rgba(232,160,0,0.22);
-  --shadow-gold-md:  0 0 44px rgba(232,160,0,0.32);
-  --shadow-gold-lg:  0 8px 44px rgba(232,160,0,0.42);
+  --shadow-sm:       0 2px 8px rgba(0,0,0,0.06);
+  --shadow-md:       0 4px 24px rgba(0,0,0,0.08);
+  --shadow-lg:       0 8px 40px rgba(0,0,0,0.12);
+  --shadow-gold-sm:  0 0 22px rgba(220,38,38,0.18);
+  --shadow-gold-md:  0 0 44px rgba(220,38,38,0.25);
+  --shadow-gold-lg:  0 8px 44px rgba(220,38,38,0.30);
 
   /* --- Misc --- */
   --whatsapp:        #25D366;
@@ -111,8 +115,8 @@ html { scroll-behavior: smooth; }
 *, *::before, *::after { box-sizing: border-box; }
 
 body {
-  background: var(--bg-base);
-  color: var(--text-white);
+  background: #FFFFFF;
+  color: #1A1A1A;
   font-family: var(--font-body, sans-serif);
 }
 
@@ -124,11 +128,11 @@ body {
 }
 
 /* === Scrollbar === */
-* { scrollbar-width: thin; scrollbar-color: var(--gold) var(--bg-card); }
+* { scrollbar-width: thin; scrollbar-color: var(--gold) #E5E7EB; }
 *::-webkit-scrollbar { width: 5px; height: 5px; }
-*::-webkit-scrollbar-track { background: var(--bg-card); }
+*::-webkit-scrollbar-track { background: #E5E7EB; }
 *::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
-*::-webkit-scrollbar-thumb:hover { background: var(--gold-light); }
+*::-webkit-scrollbar-thumb:hover { background: var(--gold-dark); }
 
 /* ================================================================
    LAYOUT UTILITIES
@@ -143,8 +147,8 @@ body {
 }
 
 .section-py {
-  padding-top: clamp(5rem, 9vw, 8rem);
-  padding-bottom: clamp(5rem, 9vw, 8rem);
+  padding-top: clamp(4rem, 7vw, 6rem);
+  padding-bottom: clamp(4rem, 7vw, 6rem);
 }
 
 /* ================================================================
@@ -152,17 +156,19 @@ body {
    ================================================================ */
 
 .text-hero {
-  font-size: clamp(4rem, 10vw, 8.5rem);
+  font-size: clamp(3rem, 8vw, 6.5rem);
   font-family: var(--font-display, sans-serif);
-  line-height: 0.93;
-  letter-spacing: -0.025em;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  font-weight: 800;
 }
 
 .text-display {
-  font-size: clamp(2.75rem, 5vw, 4.5rem);
+  font-size: clamp(2rem, 4vw, 3.5rem);
   font-family: var(--font-display, sans-serif);
-  line-height: 1;
+  line-height: 1.05;
   letter-spacing: -0.015em;
+  font-weight: 700;
 }
 
 .text-gold-gradient {
@@ -209,14 +215,14 @@ body {
   justify-content: center;
   gap: 0.5rem;
   background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
-  color: #000;
-  font-weight: 800;
-  font-size: 0.6875rem;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.75rem;
   text-transform: uppercase;
-  letter-spacing: 0.15em;
-  padding: 0.9rem 2.25rem;
-  border-radius: 2px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  letter-spacing: 0.12em;
+  padding: 0.875rem 2rem;
+  border-radius: 4px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
   cursor: pointer;
   border: none;
   text-decoration: none;
@@ -226,6 +232,7 @@ body {
 .btn-primary:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-gold-lg);
+  opacity: 0.95;
 }
 
 .btn-secondary {
@@ -234,15 +241,15 @@ body {
   justify-content: center;
   gap: 0.5rem;
   background: transparent;
-  color: var(--text-white);
+  color: #1A1A1A;
   font-weight: 700;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
-  letter-spacing: 0.15em;
-  padding: 0.9rem 2.25rem;
-  border-radius: 2px;
-  border: 1px solid rgba(255,255,255,0.2);
-  transition: border-color 0.2s ease, color 0.2s ease;
+  letter-spacing: 0.12em;
+  padding: 0.875rem 2rem;
+  border-radius: 4px;
+  border: 1.5px solid rgba(0,0,0,0.20);
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
   cursor: pointer;
   text-decoration: none;
   white-space: nowrap;
@@ -251,6 +258,33 @@ body {
 .btn-secondary:hover {
   border-color: var(--gold);
   color: var(--gold);
+  background: rgba(220,38,38,0.04);
+}
+
+/* For dark background contexts (hero carousel overlay) */
+.btn-secondary-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 0.875rem 2rem;
+  border-radius: 4px;
+  border: 1.5px solid rgba(255,255,255,0.40);
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-secondary-dark:hover {
+  border-color: rgba(255,255,255,0.80);
+  background: rgba(255,255,255,0.08);
 }
 
 /* ================================================================
@@ -258,17 +292,17 @@ body {
    ================================================================ */
 
 .card-dark {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
+  background: #ffffff;
+  border: 1px solid rgba(0,0,0,0.08);
   transition: background 0.3s ease, border-color 0.3s ease,
               transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .card-dark:hover {
-  background: var(--bg-card-hover);
-  border-color: var(--border-gold);
+  background: #fafafa;
+  border-color: rgba(220,38,38,0.25);
   transform: translateY(-4px);
-  box-shadow: var(--shadow-md), 0 0 0 1px rgba(232,160,0,0.08);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.10);
 }
 
 /* ================================================================
@@ -277,21 +311,21 @@ body {
 
 .input-dark {
   width: 100%;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 2px;
+  background: #ffffff;
+  border: 1.5px solid rgba(0,0,0,0.14);
+  border-radius: 4px;
   padding: 0.875rem 1.125rem;
-  color: var(--text-white);
+  color: #1A1A1A;
   font-size: 0.9rem;
   font-family: var(--font-body, sans-serif);
   outline: none;
-  transition: border-color 0.2s ease, background 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.input-dark::placeholder { color: var(--text-muted); }
+.input-dark::placeholder { color: #888888; }
 .input-dark:focus {
   border-color: var(--gold);
-  background: var(--bg-card-hover);
+  box-shadow: 0 0 0 3px rgba(220,38,38,0.10);
 }
 
 /* ================================================================
@@ -300,13 +334,13 @@ body {
 
 .bg-grid-pattern {
   background-image:
-    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px);
   background-size: 60px 60px;
 }
 
 .bg-dot-pattern {
-  background-image: radial-gradient(circle, rgba(255,255,255,0.055) 1px, transparent 1px);
+  background-image: radial-gradient(circle, rgba(0,0,0,0.06) 1px, transparent 1px);
   background-size: 26px 26px;
 }
 
@@ -335,10 +369,63 @@ body {
   letter-spacing: -0.04em;
 }
 
-/* Gallery image hover zoom (pure CSS, works in SSR) */
+/* Gallery image hover zoom */
 .gallery-img {
   transition: transform 0.7s ease;
 }
 .group:hover .gallery-img {
   transform: scale(1.08);
+}
+
+/* ================================================================
+   SWIPER OVERRIDES
+   ================================================================ */
+
+.swiper-pagination-bullet {
+  background: rgba(0,0,0,0.20) !important;
+  opacity: 1 !important;
+  width: 7px !important;
+  height: 7px !important;
+  transition: all 0.25s ease !important;
+}
+
+.swiper-pagination-bullet-active {
+  background: #DC2626 !important;
+  width: 22px !important;
+  border-radius: 4px !important;
+}
+
+.hero-swiper .swiper-pagination-bullet {
+  background: rgba(255,255,255,0.35) !important;
+  width: 7px !important;
+  height: 7px !important;
+}
+
+.hero-swiper .swiper-pagination-bullet-active {
+  background: #ffffff !important;
+  width: 22px !important;
+  border-radius: 4px !important;
+}
+
+/* Hide scrollbar but keep scrollable */
+.scrollbar-none::-webkit-scrollbar { display: none; }
+.scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ================================================================
+   E-COMMERCE UTILITIES
+   ================================================================ */
+
+/* Fade-in animation for tab content */
+@keyframes tab-appear {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.tab-content { animation: tab-appear 0.2s ease-out; }
+
+/* Product card image zoom */
+.product-img {
+  transition: transform 0.4s ease;
+}
+.group:hover .product-img {
+  transform: scale(1.06);
 }

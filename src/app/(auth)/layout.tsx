@@ -11,10 +11,10 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
     <div className="min-h-screen flex flex-col items-center justify-center px-4 py-12" style={{ background: "var(--bg-base)" }}>
       <Link href="/" className="mb-8 block">
         <Image
-          src="/images/logo/logo-white.png"
+          src="/images/logo/logo.png"
           alt="Speed Edge Auto Care"
-          width={160}
-          height={48}
+          width={140}
+          height={108}
           className="object-contain"
           priority
         />

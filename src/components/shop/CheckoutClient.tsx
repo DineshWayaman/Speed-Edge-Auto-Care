@@ -38,7 +38,7 @@ export function CheckoutClient({ addresses }: CheckoutClientProps) {
     resolver: zodResolver(checkoutSchema),
     defaultValues: {
       addressId: addresses.find((a) => a.isDefault)?.id ?? addresses[0]?.id,
-      paymentMethod: "cod",
+      paymentMethod: "payhere",
     },
   });
 
@@ -85,6 +85,25 @@ export function CheckoutClient({ addresses }: CheckoutClientProps) {
       const json = await res.json();
       if (!res.ok) { toast.error(json.error || "Checkout failed"); return; }
       clearCart();
+
+      // PayHere: POST to PayHere checkout endpoint via a hidden form
+      if (json.payhere) {
+        const form = document.createElement("form");
+        form.method = "POST";
+        form.action = json.payhere.url;
+        form.style.display = "none";
+        Object.entries(json.payhere.params as Record<string, string>).forEach(([key, value]) => {
+          const input = document.createElement("input");
+          input.type = "hidden";
+          input.name = key;
+          input.value = value;
+          form.appendChild(input);
+        });
+        document.body.appendChild(form);
+        form.submit();
+        return;
+      }
+
       router.push(`/checkout/success?order=${json.orderNumber}`);
     } catch {
       toast.error("Something went wrong. Please try again.");
@@ -210,6 +229,7 @@ export function CheckoutClient({ addresses }: CheckoutClientProps) {
                 <h2 className="font-display text-xl text-[#F2F2F2] mb-4">Payment Method</h2>
                 <div className="space-y-2">
                   {[
+                    { value: "payhere", label: "Pay Online", desc: "Visa, Mastercard, eZcash, mCash and more — powered by PayHere" },
                     { value: "cod", label: "Cash on Delivery", desc: "Pay when your order arrives" },
                     { value: "bank_transfer", label: "Bank Transfer", desc: "Transfer to our account and share receipt via WhatsApp" },
                   ].map((opt) => (
@@ -217,8 +237,13 @@ export function CheckoutClient({ addresses }: CheckoutClientProps) {
                       watch("paymentMethod") === opt.value ? "border-[#E8A000] bg-[#E8A000]/5" : "border-[#2A2A30] hover:border-[#3A3A40]"
                     }`}>
                       <input type="radio" {...register("paymentMethod")} value={opt.value} className="mt-0.5 accent-[#E8A000]" />
-                      <div>
-                        <p className="text-sm font-medium text-[#F2F2F2]">{opt.label}</p>
+                      <div className="flex-1">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <p className="text-sm font-medium text-[#F2F2F2]">{opt.label}</p>
+                          {opt.value === "payhere" && (
+                            <span className="text-[10px] bg-[#E8A000]/10 text-[#E8A000] px-1.5 py-0.5 rounded font-medium uppercase tracking-wide">Recommended</span>
+                          )}
+                        </div>
                         <p className="text-xs text-[#888899]">{opt.desc}</p>
                       </div>
                     </label>

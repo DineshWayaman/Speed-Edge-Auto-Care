@@ -10,26 +10,30 @@ const config: Config = {
     extend: {
       colors: {
         /* Core backgrounds */
-        base:             "#060608",
-        surface:          "#0E0E10",
-        card:             "#111114",
-        elevated:         "#1C1C21",
-        light:            "#F4F3EE",
-        "light-alt":      "#ECEAE4",
-        /* Brand gold */
-        gold:             "#E8A000",
-        "gold-dark":      "#C07800",
-        "gold-light":     "#FFD166",
-        /* Dark text (for light-bg sections) */
-        "text-dark":      "#0A0A0C",
-        "text-dark-sec":  "#3D3D44",
-        "text-dark-muted":"#7A7A84",
-        /* Light text */
-        primary:          "#F2F2F2",
-        secondary:        "#888899",
-        muted:            "#55555F",
+        base:             "#FFFFFF",
+        surface:          "#F5F5F5",
+        card:             "#FFFFFF",
+        elevated:         "#F0F0F0",
+        light:            "#F8F8F8",
+        "light-alt":      "#EFEFEF",
+        /* Brand red */
+        brand:            "#DC2626",
+        "brand-dark":     "#B91C1C",
+        gold:             "#DC2626",
+        "gold-dark":      "#B91C1C",
+        "gold-light":     "#EF4444",
+        /* Dark nav/footer */
+        "nav-dark":       "#111827",
+        /* Dark text (default — light bg) */
+        "text-dark":      "#1A1A1A",
+        "text-dark-sec":  "#333333",
+        "text-dark-muted":"#777777",
+        /* Text tokens */
+        primary:          "#1A1A1A",
+        secondary:        "#555555",
+        muted:            "#888888",
         /* Borders */
-        "border-light":   "#E2E0DA",
+        "border-light":   "#E5E7EB",
         /* Misc */
         whatsapp:         "#25D366",
         green:            "#22C55E",
@@ -40,18 +44,19 @@ const config: Config = {
         condensed: ["var(--font-condensed)"],
       },
       fontSize: {
-        "hero-sm": ["clamp(3rem,7vw,5rem)", { lineHeight: "0.95" }],
+        "hero-sm": ["clamp(3rem,7vw,5rem)", { lineHeight: "1.0" }],
       },
       boxShadow: {
-        "gold-sm":  "0 0 22px rgba(232,160,0,0.22)",
-        "gold-md":  "0 0 44px rgba(232,160,0,0.32)",
-        "gold-lg":  "0 8px 44px rgba(232,160,0,0.42)",
-        "card-md":  "0 6px 32px rgba(0,0,0,0.55)",
-        "card-lg":  "0 12px 60px rgba(0,0,0,0.7)",
+        "gold-sm":  "0 0 22px rgba(220,38,38,0.18)",
+        "gold-md":  "0 0 44px rgba(220,38,38,0.25)",
+        "gold-lg":  "0 8px 44px rgba(220,38,38,0.30)",
+        "card-md":  "0 4px 24px rgba(0,0,0,0.08)",
+        "card-lg":  "0 8px 40px rgba(0,0,0,0.12)",
       },
       backgroundImage: {
-        "gradient-gold": "linear-gradient(135deg, #E8A000 0%, #FFD166 100%)",
-        "gradient-hero": "linear-gradient(to bottom right, rgba(0,0,0,0.92) 0%, rgba(20,12,0,0.75) 50%, rgba(0,0,0,0.88) 100%)",
+        "gradient-gold":  "linear-gradient(135deg, #DC2626 0%, #EF4444 100%)",
+        "gradient-brand": "linear-gradient(135deg, #DC2626 0%, #EF4444 100%)",
+        "gradient-hero":  "linear-gradient(to bottom right, rgba(0,0,0,0.92) 0%, rgba(20,6,6,0.75) 50%, rgba(0,0,0,0.88) 100%)",
       },
       keyframes: {
         "fade-up": {
@@ -59,8 +64,8 @@ const config: Config = {
           "100%": { opacity: "1", transform: "translateY(0)" },
         },
         "pulse-gold": {
-          "0%,100%": { boxShadow: "0 0 0 0 rgba(232,160,0,0)" },
-          "50%":     { boxShadow: "0 0 0 8px rgba(232,160,0,0.15)" },
+          "0%,100%": { boxShadow: "0 0 0 0 rgba(220,38,38,0)" },
+          "50%":     { boxShadow: "0 0 0 8px rgba(220,38,38,0.15)" },
         },
       },
       animation: {

@@ -14,7 +14,7 @@ export const addressSchema = z.object({
 export const checkoutSchema = z.object({
   addressId: z.string().optional(),
   newAddress: addressSchema.optional(),
-  paymentMethod: z.enum(["cod", "bank_transfer"]),
+  paymentMethod: z.enum(["cod", "bank_transfer", "payhere"]),
   couponCode: z.string().optional(),
   customerNote: z.string().max(500).optional(),
 });

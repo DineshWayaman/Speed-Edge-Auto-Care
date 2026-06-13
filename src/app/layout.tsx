@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { bebasNeue, barlow, barlowCondensed } from "@/lib/fonts";
+import { montserrat, barlow, barlowCondensed } from "@/lib/fonts";
 import PWARegister from "@/components/PWARegister";
 import { Providers } from "@/components/providers";
 import "./globals.css";
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
   manifest: "/site.webmanifest",
   appleWebApp: {
     capable: true,
-    statusBarStyle: "black-translucent",
+    statusBarStyle: "default",
     title: "Speed Edge Auto Care",
   },
   formatDetection: {
@@ -73,7 +73,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#090909",
+  themeColor: "#DC2626",
 };
 
 export default function RootLayout({
@@ -85,7 +85,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${bebasNeue.variable} ${barlow.variable} ${barlowCondensed.variable}`}
+      className={`${montserrat.variable} ${barlow.variable} ${barlowCondensed.variable}`}
     >
       <head>
         <meta charSet="utf-8" />
@@ -119,7 +119,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="font-body antialiased" style={{ background: "var(--bg-base)", color: "var(--text-white)" }}>
+      <body className="font-body antialiased" style={{ background: "#ffffff", color: "#1A1A1A" }}>
         <PWARegister />
         <Providers>{children}</Providers>
       </body>

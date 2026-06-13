@@ -54,6 +54,7 @@ export async function createOrder(userId: string, input: CheckoutInput) {
   }
 
   const orderNumber = await getNextOrderNumber();
+  const initialStatus = input.paymentMethod === "payhere" ? "PAYMENT_PENDING" : "PENDING";
 
   // Atomic: create order + decrement stock + clear cart
   const order = await db.$transaction(async (tx) => {
@@ -66,8 +67,9 @@ export async function createOrder(userId: string, input: CheckoutInput) {
         shippingCents,
         totalCents,
         paymentMethod: input.paymentMethod,
-        paymentStatus: "unpaid",
+        paymentStatus: input.paymentMethod === "payhere" ? "pending" : "unpaid",
         customerNote: input.customerNote,
+        status: initialStatus,
         items: {
           create: cartItems.map((item) => ({
             productId: item.productId,
@@ -80,7 +82,11 @@ export async function createOrder(userId: string, input: CheckoutInput) {
           })),
         },
         statusHistory: {
-          create: { status: "PENDING", createdBy: "system", note: "Order placed" },
+          create: {
+            status: initialStatus,
+            createdBy: "system",
+            note: input.paymentMethod === "payhere" ? "Awaiting PayHere payment" : "Order placed",
+          },
         },
       },
     });

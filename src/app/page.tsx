@@ -1,11 +1,12 @@
+import AnnouncementBar from "@/components/layout/AnnouncementBar";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import HeroSection from "@/components/sections/HeroSection";
-import AboutSection from "@/components/sections/AboutSection";
-import ServicesSection from "@/components/sections/ServicesSection";
-import WhyUsSection from "@/components/sections/WhyUsSection";
+import HeroCarousel from "@/components/sections/HeroCarousel";
+import NewArrivalsSection from "@/components/sections/NewArrivalsSection";
+import PopularInCategorySection from "@/components/sections/PopularInCategorySection";
+import FeaturedServicesSection from "@/components/sections/FeaturedServicesSection";
 import StatsSection from "@/components/sections/StatsSection";
-import GallerySection from "@/components/sections/GallerySection";
+import BrandPartnersSection from "@/components/sections/BrandPartnersSection";
 import TestimonialsSection from "@/components/sections/TestimonialsSection";
 import ContactSection from "@/components/sections/ContactSection";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
@@ -15,15 +16,31 @@ export default function Home() {
   return (
     <>
       <SchemaMarkup />
+      <AnnouncementBar />
       <Navbar />
       <main>
-        <HeroSection />
-        <AboutSection />
-        <ServicesSection />
-        <WhyUsSection />
+        {/* Hero + category quick links */}
+        <HeroCarousel />
+
+        {/* PRODUCTS FIRST — New Arrivals grid (12 sample products, 6-col desktop) */}
+        <NewArrivalsSection />
+
+        {/* Popular in Category — tabbed product grid */}
+        <PopularInCategorySection />
+
+        {/* Services — compact icon grid + booking banner */}
+        <FeaturedServicesSection />
+
+        {/* Stats banner */}
         <StatsSection />
-        <GallerySection />
+
+        {/* Brand partners */}
+        <BrandPartnersSection />
+
+        {/* Testimonials carousel */}
         <TestimonialsSection />
+
+        {/* Contact + map */}
         <ContactSection />
       </main>
       <Footer />

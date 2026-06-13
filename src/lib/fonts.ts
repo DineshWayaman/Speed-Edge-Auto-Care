@@ -1,7 +1,7 @@
-import { Bebas_Neue, Barlow, Barlow_Condensed } from "next/font/google";
+import { Montserrat, Barlow, Barlow_Condensed } from "next/font/google";
 
-export const bebasNeue = Bebas_Neue({
-  weight: "400",
+export const montserrat = Montserrat({
+  weight: ["600", "700", "800", "900"],
   subsets: ["latin"],
   variable: "--font-display",
   display: "swap",
