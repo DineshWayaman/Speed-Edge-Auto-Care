@@ -4,15 +4,27 @@ import path from "path";
 import { auth } from "@/auth";
 import { nanoid } from "nanoid";
 
-const UPLOADS_DIR = path.join(process.cwd(), "public", "uploads", "products");
+const ALLOWED_FOLDERS = ["products", "hero"] as const;
+type UploadFolder = (typeof ALLOWED_FOLDERS)[number];
+
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"];
 const MAX_SIZE_BYTES = 10 * 1024 * 1024; // 10 MB
+
+function getFolder(req: NextRequest): UploadFolder {
+  const folder = req.nextUrl.searchParams.get("folder") ?? "products";
+  return (ALLOWED_FOLDERS as readonly string[]).includes(folder)
+    ? (folder as UploadFolder)
+    : "products";
+}
 
 export async function POST(req: NextRequest) {
   const session = await auth();
   if (!session?.user || !["ADMIN", "SUPER_ADMIN"].includes(session.user.role)) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
+
+  const folder = getFolder(req);
+  const uploadsDir = path.join(process.cwd(), "public", "uploads", folder);
 
   try {
     const formData = await req.formData();
@@ -30,14 +42,15 @@ export async function POST(req: NextRequest) {
 
     const ext = file.name.split(".").pop()?.toLowerCase() ?? "jpg";
     const filename = `${nanoid()}.${ext}`;
-    const filepath = path.join(UPLOADS_DIR, filename);
+    const filepath = path.join(uploadsDir, filename);
 
     const bytes = await file.arrayBuffer();
     await writeFile(filepath, Buffer.from(bytes));
 
     return NextResponse.json({
-      url: `/uploads/products/${filename}`,
+      url: `/uploads/${folder}/${filename}`,
       publicId: filename,
+      folder,
     });
   } catch (err) {
     console.error("[POST /api/admin/upload]", err);
@@ -51,13 +64,16 @@ export async function DELETE(req: NextRequest) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
 
+  const folder = getFolder(req);
+  const uploadsDir = path.join(process.cwd(), "public", "uploads", folder);
+
   try {
     const { publicId } = await req.json() as { publicId?: string };
     if (!publicId || publicId.includes("/") || publicId.includes("..")) {
       return NextResponse.json({ error: "Invalid publicId" }, { status: 400 });
     }
 
-    const filepath = path.join(UPLOADS_DIR, publicId);
+    const filepath = path.join(uploadsDir, publicId);
     await unlink(filepath).catch(() => {});
 
     return NextResponse.json({ ok: true });

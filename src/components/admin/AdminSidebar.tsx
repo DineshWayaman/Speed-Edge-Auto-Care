@@ -12,11 +12,13 @@ import {
   BarChart2,
   Settings,
   LogOut,
+  Images,
 } from "lucide-react";
 import { signOut } from "next-auth/react";
 
 const NAV = [
   { href: "/admin/dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/admin/hero-slides", label: "Hero Slides", icon: Images },
   { href: "/admin/products", label: "Products", icon: Package },
   { href: "/admin/categories", label: "Categories", icon: Tag },
   { href: "/admin/orders", label: "Orders", icon: ShoppingBag },

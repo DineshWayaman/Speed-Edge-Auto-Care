@@ -349,3 +349,31 @@ model Coupon {
 
   @@index([code])
 }
+
+// ─── Hero Carousel ────────────────────────────────────────────────────────────
+
+model HeroSlide {
+  id               String   @id @default(cuid())
+  eyebrow          String   @default("")
+  headlineLine1    String
+  headlineLine2    String   @default("")
+  headlineLine3    String   @default("")
+  highlightLine    Int      @default(1)
+  subtitle         String   @default("")
+  primaryBtnText   String
+  primaryBtnHref   String
+  secondaryBtnText String?
+  secondaryBtnHref String?
+  imageUrl         String?
+  imagePublicId    String?
+  imageAlt         String   @default("")
+  trust            String   @default("")
+  stat             String   @default("")
+  sortOrder        Int      @default(0)
+  isActive         Boolean  @default(true)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([sortOrder])
+  @@index([isActive])
+}

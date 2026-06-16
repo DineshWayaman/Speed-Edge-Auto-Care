@@ -405,6 +405,67 @@ async function main() {
   }
   console.log(`✅ ${productCount} products`);
 
+  // Hero slides
+  const heroSlideData = [
+    {
+      eyebrow: "Summer Sale — Up to 30% Off",
+      headlineLine1: "Sri Lanka's #1",
+      headlineLine2: "Auto Care",
+      headlineLine3: "Platform",
+      highlightLine: 2,
+      subtitle: "Shop genuine parts, book expert services, and keep your vehicle in peak condition — all in one place.",
+      primaryBtnText: "Shop Now",
+      primaryBtnHref: "/shop",
+      secondaryBtnText: "Book a Service",
+      secondaryBtnHref: "#contact",
+      trust: "500+ Happy Customers",
+      stat: "10+ Years Experience",
+      sortOrder: 0,
+      isActive: true,
+    },
+    {
+      eyebrow: "OEM Genuine Parts — Nationwide Delivery",
+      headlineLine1: "Quality Parts",
+      headlineLine2: "Delivered to",
+      headlineLine3: "Your Door",
+      highlightLine: 2,
+      subtitle: "From filters and spark plugs to shock absorbers — genuine parts for Toyota, Honda, Suzuki and more.",
+      primaryBtnText: "Browse Parts",
+      primaryBtnHref: "/shop",
+      secondaryBtnText: "View Services",
+      secondaryBtnHref: "#services",
+      trust: "Genuine OEM Parts",
+      stat: "98% Satisfaction Rate",
+      sortOrder: 1,
+      isActive: true,
+    },
+    {
+      eyebrow: "Professional Workshop — Colombo 05",
+      headlineLine1: "Expert Auto",
+      headlineLine2: "Service You",
+      headlineLine3: "Can Trust",
+      highlightLine: 2,
+      subtitle: "Certified technicians, transparent pricing, and on-time delivery for all makes and models.",
+      primaryBtnText: "Book Appointment",
+      primaryBtnHref: "#contact",
+      secondaryBtnText: "Our Services",
+      secondaryBtnHref: "#services",
+      trust: "Certified Technicians",
+      stat: "8 Service Types",
+      sortOrder: 2,
+      isActive: true,
+    },
+  ];
+
+  for (const slide of heroSlideData) {
+    await prisma.heroSlide.upsert({
+      where: { id: `seed-hero-${slide.sortOrder}` },
+      update: { ...slide },
+      create: { id: `seed-hero-${slide.sortOrder}`, ...slide },
+    });
+  }
+  console.log(`✅ ${heroSlideData.length} hero slides`);
+
   console.log("🎉 Seed complete!");
   console.log("   Admin: admin@speededgeautocare.lk / Admin@123456");
 }

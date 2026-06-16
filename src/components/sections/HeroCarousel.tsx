@@ -8,13 +8,15 @@ import {
   ScanSearch, Zap, Star, CheckCircle2, ArrowRight,
 } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/effect-fade";
+import type { HeroSlide } from "@prisma/client";
 
-const slides = [
+const FALLBACK_SLIDES = [
   {
-    id: 1,
+    id: "fallback-1",
     eyebrow: "Summer Sale — Up to 30% Off",
     headline: ["Sri Lanka's #1", "Auto Care", "Platform"],
     highlightLine: 2,
@@ -25,9 +27,10 @@ const slides = [
     stat: "10+ Years Experience",
     productEmoji: "🛢️",
     productLabel: "Motor Oils & Lubricants",
+    imageUrl: null as string | null,
   },
   {
-    id: 2,
+    id: "fallback-2",
     eyebrow: "OEM Genuine Parts — Nationwide Delivery",
     headline: ["Quality Parts", "Delivered to", "Your Door"],
     highlightLine: 2,
@@ -38,9 +41,10 @@ const slides = [
     stat: "98% Satisfaction Rate",
     productEmoji: "⚙️",
     productLabel: "Filters & Spare Parts",
+    imageUrl: null as string | null,
   },
   {
-    id: 3,
+    id: "fallback-3",
     eyebrow: "Professional Workshop — Colombo 05",
     headline: ["Expert Auto", "Service You", "Can Trust"],
     highlightLine: 2,
@@ -51,6 +55,7 @@ const slides = [
     stat: "8 Service Types",
     productEmoji: "🔧",
     productLabel: "Workshop Services",
+    imageUrl: null as string | null,
   },
 ];
 
@@ -65,7 +70,40 @@ const QUICK_CATEGORIES = [
   { label: "Inspections", icon: <ScanSearch className="w-4 h-4" />,  href: "#contact" },
 ];
 
-export default function HeroCarousel() {
+const FALLBACK_EMOJIS = ["🛢️", "⚙️", "🔧"];
+const FALLBACK_LABELS = ["Motor Oils & Lubricants", "Filters & Spare Parts", "Workshop Services"];
+
+function mapDbSlide(s: HeroSlide, index: number) {
+  const lines = [s.headlineLine1, s.headlineLine2, s.headlineLine3].filter(Boolean);
+  return {
+    id: s.id,
+    eyebrow: s.eyebrow,
+    headline: lines.length ? lines : [s.headlineLine1],
+    highlightLine: s.highlightLine,
+    sub: s.subtitle,
+    cta: { label: s.primaryBtnText, href: s.primaryBtnHref },
+    ctaAlt: s.secondaryBtnText && s.secondaryBtnHref
+      ? { label: s.secondaryBtnText, href: s.secondaryBtnHref }
+      : null,
+    trust: s.trust,
+    stat: s.stat,
+    imageUrl: s.imageUrl,
+    imageAlt: s.imageAlt,
+    productEmoji: FALLBACK_EMOJIS[index % FALLBACK_EMOJIS.length],
+    productLabel: FALLBACK_LABELS[index % FALLBACK_LABELS.length],
+  };
+}
+
+interface HeroCarouselProps {
+  slides?: HeroSlide[];
+}
+
+export default function HeroCarousel({ slides }: HeroCarouselProps) {
+  const activeSlides =
+    slides && slides.length > 0
+      ? slides.map(mapDbSlide)
+      : FALLBACK_SLIDES;
+
   return (
     <div id="hero">
       {/* ── Main carousel ── */}
@@ -79,7 +117,7 @@ export default function HeroCarousel() {
           loop
           className="hero-swiper"
         >
-          {slides.map((slide) => (
+          {activeSlides.map((slide, slideIndex) => (
             <SwiperSlide key={slide.id}>
               <div className="min-h-[560px] md:min-h-[620px] flex items-center relative overflow-hidden bg-white">
 
@@ -98,10 +136,12 @@ export default function HeroCarousel() {
                   {/* ── Left: text ── */}
                   <div>
                     {/* Eyebrow badge */}
-                    <div className="inline-flex items-center gap-2 bg-red-50 border border-red-100 rounded-full px-4 py-1.5 mb-6">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#DC2626] flex-shrink-0" />
-                      <span className="text-xs text-[#DC2626] font-semibold tracking-wide">{slide.eyebrow}</span>
-                    </div>
+                    {slide.eyebrow && (
+                      <div className="inline-flex items-center gap-2 bg-red-50 border border-red-100 rounded-full px-4 py-1.5 mb-6">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#DC2626] flex-shrink-0" />
+                        <span className="text-xs text-[#DC2626] font-semibold tracking-wide">{slide.eyebrow}</span>
+                      </div>
+                    )}
 
                     {/* Headline */}
                     <h1
@@ -119,9 +159,11 @@ export default function HeroCarousel() {
                     </h1>
 
                     {/* Sub-headline */}
-                    <p className="text-gray-500 text-[15px] leading-relaxed mb-8 max-w-[440px]">
-                      {slide.sub}
-                    </p>
+                    {slide.sub && (
+                      <p className="text-gray-500 text-[15px] leading-relaxed mb-8 max-w-[440px]">
+                        {slide.sub}
+                      </p>
+                    )}
 
                     {/* CTAs */}
                     <div className="flex flex-wrap gap-3">
@@ -132,74 +174,100 @@ export default function HeroCarousel() {
                         <ShoppingBag className="w-4 h-4" />
                         {slide.cta.label}
                       </Link>
-                      <a
-                        href={slide.ctaAlt.href}
-                        className="inline-flex items-center gap-2 bg-white hover:bg-gray-50 border border-gray-200 hover:border-red-200 text-gray-700 hover:text-[#DC2626] text-sm font-bold px-6 py-3 rounded-lg transition-all shadow-sm"
-                      >
-                        <Phone className="w-4 h-4" />
-                        {slide.ctaAlt.label}
-                      </a>
+                      {slide.ctaAlt && (
+                        <a
+                          href={slide.ctaAlt.href}
+                          className="inline-flex items-center gap-2 bg-white hover:bg-gray-50 border border-gray-200 hover:border-red-200 text-gray-700 hover:text-[#DC2626] text-sm font-bold px-6 py-3 rounded-lg transition-all shadow-sm"
+                        >
+                          <Phone className="w-4 h-4" />
+                          {slide.ctaAlt.label}
+                        </a>
+                      )}
                     </div>
 
                     {/* Trust signals */}
-                    <div className="flex flex-wrap items-center gap-3 mt-7">
-                      <div className="flex items-center gap-1.5">
-                        <div className="flex gap-0.5">
-                          {Array.from({ length: 5 }).map((_, i) => (
-                            <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                          ))}
+                    {(slide.trust || slide.stat) && (
+                      <div className="flex flex-wrap items-center gap-3 mt-7">
+                        <div className="flex items-center gap-1.5">
+                          <div className="flex gap-0.5">
+                            {Array.from({ length: 5 }).map((_, i) => (
+                              <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                            ))}
+                          </div>
+                          <span className="text-xs text-gray-500 font-semibold">4.9/5</span>
                         </div>
-                        <span className="text-xs text-gray-500 font-semibold">4.9/5</span>
+                        {slide.trust && (
+                          <>
+                            <span className="text-gray-200 select-none">·</span>
+                            <div className="flex items-center gap-1.5">
+                              <CheckCircle2 className="w-3.5 h-3.5 text-[#DC2626] flex-shrink-0" />
+                              <span className="text-xs text-gray-500 font-medium">{slide.trust}</span>
+                            </div>
+                          </>
+                        )}
+                        {slide.stat && (
+                          <>
+                            <span className="text-gray-200 select-none">·</span>
+                            <span className="text-xs text-gray-500 font-medium">{slide.stat}</span>
+                          </>
+                        )}
                       </div>
-                      <span className="text-gray-200 select-none">·</span>
-                      <div className="flex items-center gap-1.5">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#DC2626] flex-shrink-0" />
-                        <span className="text-xs text-gray-500 font-medium">{slide.trust}</span>
-                      </div>
-                      <span className="text-gray-200 select-none">·</span>
-                      <span className="text-xs text-gray-500 font-medium">{slide.stat}</span>
-                    </div>
+                    )}
                   </div>
 
-                  {/* ── Right: product showcase card ── */}
+                  {/* ── Right: image or product showcase card ── */}
                   <div className="hidden lg:flex justify-center lg:justify-end">
-                    <div className="relative w-80 h-80">
-                      {/* Card */}
-                      <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-gray-50 to-white border border-gray-100 shadow-2xl shadow-gray-200/80 overflow-hidden">
-                        <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-8">
-                          {/* Emoji container */}
-                          <div className="w-28 h-28 rounded-2xl bg-white shadow-md border border-gray-100 flex items-center justify-center">
-                            <span className="text-6xl leading-none">{slide.productEmoji}</span>
-                          </div>
-                          <div className="text-center">
-                            <p className="text-gray-800 font-bold text-base">{slide.productLabel}</p>
-                            <p className="text-gray-400 text-sm mt-1">Available in our shop</p>
-                          </div>
-                          <Link
-                            href="/shop"
-                            className="mt-1 inline-flex items-center gap-2 bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-bold uppercase tracking-widest px-5 py-2.5 rounded-lg transition-colors shadow-md shadow-red-200"
-                          >
-                            Browse Products
-                            <ArrowRight className="w-3.5 h-3.5" />
-                          </Link>
+                    {slide.imageUrl ? (
+                      /* Real image from admin */
+                      <div className="relative w-80 h-80 rounded-3xl overflow-hidden shadow-2xl shadow-gray-200/80 border border-gray-100">
+                        <Image
+                          src={slide.imageUrl}
+                          alt={("imageAlt" in slide ? slide.imageAlt : undefined) || slide.headline[0]}
+                          fill
+                          className="object-cover"
+                          priority={slideIndex === 0}
+                          sizes="320px"
+                        />
+                        {/* Discount badge overlay */}
+                        <div className="absolute top-3 right-3 bg-[#DC2626] text-white rounded-2xl px-3 py-2 shadow-lg shadow-red-300/50 text-center">
+                          <p className="text-lg font-black leading-none">30%</p>
+                          <p className="text-[9px] font-bold uppercase tracking-wide opacity-80">OFF</p>
                         </div>
                       </div>
-
-                      {/* Discount badge */}
-                      <div className="absolute -top-3 -right-3 bg-[#DC2626] text-white rounded-2xl px-3 py-2 shadow-lg shadow-red-300/50 text-center">
-                        <p className="text-lg font-black leading-none">30%</p>
-                        <p className="text-[9px] font-bold uppercase tracking-wide opacity-80">OFF</p>
-                      </div>
-
-                      {/* Rating badge */}
-                      <div className="absolute -bottom-3 -left-3 bg-white rounded-2xl px-3 py-2 shadow-lg border border-gray-100 flex items-center gap-2">
-                        <span className="text-amber-400">⭐</span>
-                        <div>
-                          <p className="text-xs font-bold text-gray-800 leading-none">4.9/5</p>
-                          <p className="text-[9px] text-gray-400">500+ reviews</p>
+                    ) : (
+                      /* Fallback emoji card */
+                      <div className="relative w-80 h-80">
+                        <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-gray-50 to-white border border-gray-100 shadow-2xl shadow-gray-200/80 overflow-hidden">
+                          <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-8">
+                            <div className="w-28 h-28 rounded-2xl bg-white shadow-md border border-gray-100 flex items-center justify-center">
+                              <span className="text-6xl leading-none">{slide.productEmoji}</span>
+                            </div>
+                            <div className="text-center">
+                              <p className="text-gray-800 font-bold text-base">{slide.productLabel}</p>
+                              <p className="text-gray-400 text-sm mt-1">Available in our shop</p>
+                            </div>
+                            <Link
+                              href="/shop"
+                              className="mt-1 inline-flex items-center gap-2 bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-bold uppercase tracking-widest px-5 py-2.5 rounded-lg transition-colors shadow-md shadow-red-200"
+                            >
+                              Browse Products
+                              <ArrowRight className="w-3.5 h-3.5" />
+                            </Link>
+                          </div>
+                        </div>
+                        <div className="absolute -top-3 -right-3 bg-[#DC2626] text-white rounded-2xl px-3 py-2 shadow-lg shadow-red-300/50 text-center">
+                          <p className="text-lg font-black leading-none">30%</p>
+                          <p className="text-[9px] font-bold uppercase tracking-wide opacity-80">OFF</p>
+                        </div>
+                        <div className="absolute -bottom-3 -left-3 bg-white rounded-2xl px-3 py-2 shadow-lg border border-gray-100 flex items-center gap-2">
+                          <span className="text-amber-400">⭐</span>
+                          <div>
+                            <p className="text-xs font-bold text-gray-800 leading-none">4.9/5</p>
+                            <p className="text-[9px] text-gray-400">500+ reviews</p>
+                          </div>
                         </div>
                       </div>
-                    </div>
+                    )}
                   </div>
 
                 </div>
